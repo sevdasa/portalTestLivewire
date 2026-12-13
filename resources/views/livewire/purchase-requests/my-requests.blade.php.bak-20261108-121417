@@ -1,0 +1,126 @@
+<div class="card">
+    <h1>درخواست‌های من</h1>
+
+    <div class="actions">
+        <a href="{{ route('purchase-requests.alerts') }}">
+            اعلان‌های من
+        </a>
+
+        <a href="{{ url('/purchase-requests/create') }}">
+            ثبت درخواست جدید
+        </a>
+
+        <a href="{{ url('/purchase-requests/inbox') }}">
+            کارتابل من
+        </a>
+    </div>
+
+    @forelse ($requests as $purchase)
+        <section class="item" wire:key="my-request-{{ $purchase->id }}">
+            <h2>
+                شمارهٔ {{ $purchase->id }} —
+                {{ $purchase->title }}
+            </h2>
+
+            <p>
+                <strong>وضعیت:</strong>
+                {{ $purchase->status_label }}
+            </p>
+
+            <p>
+                تاریخ ثبت:
+                {{ $purchase->created_at?->format('Y-m-d H:i') }}
+            </p>
+
+            <p>
+                تاریخ موردنیاز:
+                {{ $purchase->required_date?->format('Y-m-d') ?? 'تعیین نشده' }}
+            </p>
+
+            @if ($purchase->description)
+                <p style="white-space: pre-wrap">{{ $purchase->description }}</p>
+            @endif
+
+
+            @if (in_array($purchase->status, ['draft', 'returned'], true))
+                <p>
+                    <a
+                        href="{{ route('purchase-requests.edit', [
+                            'requestId' => $purchase->id,
+                        ]) }}">
+                        ویرایش و ارسال درخواست
+                    </a>
+                </p>
+            @endif
+
+            <details>
+                <summary>مشاهدهٔ اقلام و گردش درخواست</summary>
+
+                <h3>اقلام</h3>
+
+                <ul>
+                    @foreach ($purchase->items as $item)
+                        <li>
+                            {{ $item->name }} —
+                            {{ $item->quantity }}
+                            {{ $item->unit }}
+                        </li>
+                    @endforeach
+                </ul>
+
+                <h3>مراحل رسیدگی</h3>
+
+                @forelse ($purchase->tasks as $task)
+                    <div class="item">
+                        <p>
+                            <strong>مرحله:</strong>
+
+                            {{ match ($task->step) {
+                                'manager_approval' => 'تأیید مدیر',
+                                'purchasing' => 'اقدام خرید',
+                                default => 'نامشخص',
+                            } }}
+                        </p>
+
+                        <p>
+                            مسئول:
+                            {{ $task->assignee?->name ?? 'نامشخص' }}
+                        </p>
+
+                        <p>
+                            نتیجه:
+                            {{ match ($task->status) {
+                                'pending' => 'در انتظار اقدام',
+                                'approved' => 'تأیید شد',
+                                'rejected' => 'رد شد',
+                                'returned' => 'برای اصلاح برگشت داده شد',
+                                'completed' => 'تکمیل شد',
+                                'unfulfillable' => 'عدم امکان خرید',
+                                default => 'نامشخص',
+                            } }}
+                        </p>
+
+                        @if ($task->comment)
+                            <p style="white-space: pre-wrap">توضیحات: {{ $task->comment }}</p>
+                        @endif
+
+                        @if ($task->acted_at)
+                            <p>
+                                زمان اقدام:
+                                {{ $task->acted_at->format('Y-m-d H:i') }}
+                            </p>
+                        @endif
+                    </div>
+                @empty
+                    <p class="muted">
+                        درخواست هنوز وارد گردش تأیید نشده است.
+                    </p>
+                @endforelse
+            </details>
+        </section>
+    @empty
+        <p class="muted">هنوز درخواستی ثبت نکرده‌اید.</p>
+    @endforelse
+
+    {{ $requests->links() }}
+</div>

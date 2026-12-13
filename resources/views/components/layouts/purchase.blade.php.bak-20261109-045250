@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{ $title ?? 'سامانه درخواست خرید' }}</title>
+
+    @livewireStyles
+
+    <style>
+        :root {
+            --brand: #c0263a;
+            --brand-dark: #a51f31;
+            --text: #303641;
+            --muted: #7b8290;
+            --border: #e9ebef;
+            --background: #f7f8fa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        a {
+            color: var(--brand);
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #d5828e;
+            outline-offset: 4px;
+        }
+
+        .app-shell {
+            display: grid;
+            grid-template-columns: 240px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        /* منوی سمت راست */
+
+        .app-sidebar {
+            background: #fff;
+            border-left: 1px solid var(--border);
+        }
+
+        .sidebar-content {
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            max-height: 100vh;
+            overflow-y: auto;
+            padding: 30px 18px 20px;
+        }
+
+        .app-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 26px;
+        }
+
+        .brand-symbol {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: var(--brand);
+            color: #fff;
+        }
+
+        .brand-symbol svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .brand-subtitle {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .sidebar-user {
+            padding: 16px 12px;
+            margin-bottom: 26px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .user-caption {
+            font-size: 10px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .user-name {
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .menu-caption {
+            padding: 0 12px;
+            margin-bottom: 10px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .sidebar-nav {
+            display: grid;
+            gap: 6px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 13px;
+            border-radius: 9px;
+            color: #626976;
+            transition: background .15s, color .15s;
+        }
+
+        .menu-link svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        .menu-link:hover {
+            background: #f6f7f9;
+            color: var(--text);
+        }
+
+        .menu-link.is-active {
+            background: #fbebee;
+            color: var(--brand);
+            font-weight: bold;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 32px;
+        }
+
+        .logout-button {
+            width: 100%;
+            text-align: right;
+            padding: 10px 13px;
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+        }
+
+        .logout-button:hover {
+            background: #fff5f6;
+            color: var(--brand);
+        }
+
+        .sidebar-note {
+            margin-top: 15px;
+            text-align: center;
+            color: #969ca6;
+            font-size: 10px;
+        }
+
+        /* محتوای اصلی؛ بدون هدر و لینک‌های تکراری */
+
+        .app-main {
+            min-width: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 42px 40px;
+            min-width: 0;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 23px;
+            line-height: 1.6;
+        }
+
+        h2 {
+            font-size: 17px;
+        }
+
+        h3 {
+            font-size: 14px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        /* سازگاری با فرم‌ها و صفحات فعلی */
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 26px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1px solid #d9dde4;
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: auto;
+            accent-color: var(--brand);
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: 2px solid #f4dce1;
+            border-color: var(--brand);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: var(--brand);
+            color: white;
+        }
+
+        .primary:hover:not(:disabled) {
+            background: var(--brand-dark);
+        }
+
+        .secondary {
+            background: #eef0f4;
+            color: #505967;
+        }
+
+        .danger {
+            background: #fff0f0;
+            color: #b42318;
+        }
+
+        .error {
+            color: #b42318;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .success {
+            padding: 14px;
+            margin-bottom: 20px;
+            color: #166534;
+            background: #edf8ef;
+            border-radius: 7px;
+        }
+
+        .item {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .item-header,
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .item-header {
+            margin-bottom: 12px;
+        }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .actions {
+            margin-top: 24px;
+        }
+
+        /* صفحه درخواست‌های من */
+
+        .requests-heading {
+            margin-bottom: 28px;
+        }
+
+        .requests-heading h1 {
+            margin-bottom: 6px;
+        }
+
+        .requests-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .request-list {
+            display: grid;
+            gap: 18px;
+        }
+
+        .request-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .request-body {
+            padding: 22px 24px;
+        }
+
+        .request-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .request-identity {
+            min-width: 0;
+        }
+
+        .request-number {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .request-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: #f0f2f5;
+            color: #5e6775;
+            font-size: 11px;
+        }
+
+        .status-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-badge.is-draft {
+            color: #697386;
+            background: #f0f2f5;
+        }
+
+        .status-badge.is-returned {
+            color: #9b6417;
+            background: #fff6e6;
+        }
+
+        .request-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 32px;
+            margin: 20px 0 0;
+        }
+
+        .request-meta>div {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .request-meta dt {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .request-meta dd {
+            margin: 0;
+            font-size: 12px;
+        }
+
+        .request-description {
+            margin: 18px 0 0;
+            padding-top: 16px;
+            border-top: 1px solid #f0f1f4;
+            color: #69717d;
+            font-size: 12px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .request-edit {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 16px;
+            padding: 7px 12px;
+            border: 1px solid #eed3d9;
+            border-radius: 6px;
+            color: var(--brand);
+            font-size: 11px;
+        }
+
+        .request-edit:hover {
+            background: #fff5f7;
+        }
+
+        .request-details {
+            border-top: 1px solid var(--border);
+        }
+
+        .request-details>summary {
+            padding: 13px 24px;
+            cursor: pointer;
+            color: #737b88;
+            font-size: 11px;
+            background: #fcfcfd;
+        }
+
+        .request-details[open]>summary {
+            color: var(--brand);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .details-content {
+            padding: 22px 24px;
+        }
+
+        .details-title {
+            margin: 0 0 14px;
+            font-size: 13px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 12px;
+        }
+
+        .items-table th {
+            padding: 10px 12px;
+            background: #f7f8fa;
+            color: var(--muted);
+            font-weight: normal;
+            white-space: nowrap;
+        }
+
+        .items-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            overflow-wrap: anywhere;
+        }
+
+        .workflow-section {
+            margin-top: 28px;
+        }
+
+        .workflow-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .workflow-task {
+            padding: 15px 16px;
+            border: 1px solid var(--border);
+            border-right: 3px solid #d9dde4;
+            border-radius: 7px;
+            background: #fff;
+        }
+
+        .workflow-task.is-pending {
+            border-right-color: var(--brand);
+        }
+
+        .workflow-task-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .workflow-step {
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .workflow-result {
+            color: #6d7581;
+            font-size: 11px;
+        }
+
+        .workflow-assignee,
+        .workflow-time {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .workflow-comment {
+            margin: 12px 0 0;
+            padding: 10px 12px;
+            border-radius: 5px;
+            background: #f7f8fa;
+            font-size: 12px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: #fff;
+            border: 1px dashed #d9dde4;
+            border-radius: 12px;
+        }
+
+        .empty-state h2 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .empty-state p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .requests-pagination {
+            margin-top: 24px;
+        }
+
+        @media (max-width: 1050px) {
+            .app-shell {
+                grid-template-columns: 210px minmax(0, 1fr);
+            }
+
+            .container {
+                padding: 30px 24px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .app-shell {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .app-sidebar {
+                border-left: 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .sidebar-content {
+                position: static;
+                min-height: auto;
+                max-height: none;
+                overflow: visible;
+                padding: 16px;
+            }
+
+            .app-brand {
+                padding: 0 0 14px;
+            }
+
+            .sidebar-user {
+                margin-bottom: 14px;
+                padding: 10px 0;
+            }
+
+            .menu-caption,
+            .sidebar-note {
+                display: none;
+            }
+
+            .sidebar-nav {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .menu-link {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .sidebar-bottom {
+                padding-top: 12px;
+            }
+
+            .logout-button {
+                width: auto;
+                font-size: 11px;
+            }
+
+            .container {
+                padding: 26px 14px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .item-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .request-body,
+            .details-content {
+                padding: 18px;
+            }
+
+            .request-top {
+                flex-wrap: wrap;
+            }
+
+            .request-title {
+                font-size: 15px;
+            }
+
+            .request-details>summary {
+                padding: 12px 18px;
+            }
+
+            .request-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .menu-link {
+                transition: none;
+            }
+        }
+
+        /* نزدیک‌کردن منوی اصلی به طرح اینترانت */
+
+        /* ستون اصلی سمت راست، بر اساس ساختار صفحه ۱۰ پروپوزال */
+
+        body {
+            background: #fff;
+        }
+
+        .app-shell {
+            grid-template-columns: 300px minmax(0, 1fr);
+            gap: 18px;
+            padding: 5px 17px 0 23px;
+        }
+
+        .app-sidebar {
+            background: #bcbec0;
+            border: 0;
+        }
+
+        .sidebar-content {
+            padding: 7px;
+        }
+
+        /* سربرگ */
+
+        .app-brand {
+            min-height: 140px;
+            padding: 22px 15px;
+            gap: 14px;
+            background: linear-gradient(180deg,
+                    #f6ddd1 0%,
+                    #dc7669 48%,
+                    #c0263a 100%);
+            border: 0;
+            border-bottom: 3px solid #fff;
+        }
+
+        .brand-symbol {
+            width: 64px;
+            height: 76px;
+            border-radius: 0 0 18px 18px;
+            background: #fff;
+            color: #c0263a;
+        }
+
+        .brand-symbol svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .brand-name {
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .brand-subtitle {
+            margin-top: 4px;
+            color: #fff;
+            font-size: 11px;
+        }
+
+        /* مشخصات کاربر */
+
+        .sidebar-user {
+            margin: 0 0 20px;
+            padding: 12px 15px;
+            background: #c0263a;
+            border: 0;
+            border-bottom: 6px solid #eee;
+        }
+
+        .user-caption {
+            margin-bottom: 2px;
+            color: #f3d8dd;
+            font-size: 11px;
+        }
+
+        .user-name {
+            color: #fff;
+            font-size: 15px;
+            font-weight: normal;
+        }
+
+        /* عنوان بخش */
+
+        .menu-caption {
+            margin: 0 0 10px;
+            padding: 5px 8px;
+            border-bottom: 1px solid #c0263a;
+            color: #a51f31;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* دسترسی‌ها */
+
+        .sidebar-nav {
+            gap: 8px;
+        }
+
+        .menu-link {
+            min-height: 46px;
+            padding: 10px 12px;
+            gap: 10px;
+            border: 1px solid #eee;
+            border-radius: 0;
+            background: #f5f5f5;
+            color: #45484a;
+            font-size: 12px;
+            font-weight: normal;
+            transition: background-color .15s, color .15s;
+        }
+
+        .menu-link svg {
+            width: 20px;
+            height: 20px;
+            color: #777;
+        }
+
+        .menu-link:hover {
+            background: #fff;
+            color: #c0263a;
+        }
+
+        .menu-link:hover svg {
+            color: #c0263a;
+        }
+
+        .menu-link.is-active {
+            background: #fff;
+            color: #c0263a;
+            border-color: #fff;
+            border-right: 4px solid #c0263a;
+            border-radius: 0;
+            box-shadow: none;
+            font-weight: bold;
+        }
+
+        .menu-link.is-active svg {
+            color: #c0263a;
+        }
+
+        /* پایین ستون */
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 32px;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 10px 12px;
+            border: 0;
+            border-radius: 0;
+            background: #c0263a;
+            color: #fff;
+            text-align: center;
+        }
+
+        .logout-button:hover {
+            background: #a51f31;
+            color: #fff;
+        }
+
+        .sidebar-note {
+            margin-top: 12px;
+            color: #535658;
+            font-size: 10px;
+        }
+
+        /* بخش اصلی */
+
+        .container {
+            max-width: none;
+            padding: 28px 20px 40px;
+        }
+
+        @media (max-width: 1050px) {
+            .app-shell {
+                grid-template-columns: 260px minmax(0, 1fr);
+                gap: 14px;
+            }
+
+            .container {
+                padding: 24px 12px;
+            }
+
+            .brand-name {
+                font-size: 19px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .app-shell {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0;
+                padding: 0;
+            }
+
+            .sidebar-content {
+                padding: 8px;
+            }
+
+            .app-brand {
+                min-height: 100px;
+                padding: 14px;
+            }
+
+            .sidebar-user {
+                margin-bottom: 12px;
+                padding: 10px 14px;
+            }
+
+            .menu-caption {
+                display: block;
+            }
+
+            .sidebar-nav {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .menu-link {
+                min-height: 44px;
+                padding: 9px;
+                font-size: 11px;
+            }
+
+            .sidebar-bottom {
+                padding-top: 14px;
+            }
+
+            .logout-button {
+                width: 100%;
+            }
+
+            .container {
+                padding: 24px 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .menu-link {
+                transition: none;
+            }
+        }
+
+        /* متن آیتم‌های منو: ضخیم‌تر و خواناتر */
+        .menu-link,
+        .menu-link.is-active {
+            font-weight: 700;
+        }
+
+        .menu-link:not(.is-active) {
+            color: #303436;
+        }
+
+        /* دکمه‌های اقدام: کنار هم، در سمت راست */
+        .actions {
+            justify-content: flex-start;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .actions button,
+        .actions>a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 38px;
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        /* حفظ فاصله مناسب در نمایش موبایل */
+        @media (max-width: 640px) {
+            .actions {
+                gap: 8px;
+            }
+
+            .actions button,
+            .actions>a {
+                padding: 7px 11px;
+            }
+        }
+
+        /* متن منوی اصلی */
+        .menu-link,
+        .menu-link.is-active {
+            font-weight: 700;
+        }
+
+        /* کارتابل با سبک تخت اینترانت */
+        .purchase-inbox {
+            --inbox-border: #dedede;
+            color: #383838;
+        }
+
+        .inbox-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .inbox-heading h1 {
+            margin: 0;
+            color: #c0263a;
+            font-size: 21px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .inbox-heading::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #c0263a;
+            opacity: .5;
+        }
+
+        .inbox-task {
+            margin-bottom: 24px;
+            border: 1px solid var(--inbox-border);
+            background: #fff;
+        }
+
+        .inbox-task-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--inbox-border);
+            border-right: 4px solid #c0263a;
+            background: #f1f1f1;
+        }
+
+        .inbox-task-header h2 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .inbox-status {
+            padding: 3px 9px;
+            border: 1px solid #d1d1d1;
+            background: #fff;
+            color: #555;
+            font-size: 11px;
+        }
+
+        .inbox-task-body {
+            padding: 16px;
+        }
+
+        .inbox-meta {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 0;
+        }
+
+        .inbox-meta>div {
+            min-width: 0;
+        }
+
+        .inbox-meta dt {
+            margin-bottom: 3px;
+            color: #727272;
+            font-size: 11px;
+        }
+
+        .inbox-meta dd {
+            margin: 0;
+            color: #333;
+            font-size: 12px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .inbox-description {
+            margin: 14px 0 0;
+            padding: 12px;
+            border-right: 2px solid #bcbec0;
+            background: #f7f7f7;
+            color: #555;
+            font-size: 12px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .inbox-section-title {
+            margin: 20px 0 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--inbox-border);
+            color: #a51f31;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .inbox-table-scroll {
+            overflow-x: auto;
+        }
+
+        .inbox-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 12px;
+        }
+
+        .inbox-table th,
+        .inbox-table td {
+            padding: 9px 12px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .inbox-table th {
+            background: #eee;
+            color: #555;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .inbox-table td {
+            overflow-wrap: anywhere;
+        }
+
+        .inbox-table tbody tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        .inbox-table .number-column {
+            width: 55px;
+        }
+
+        .inbox-table .quantity-column,
+        .inbox-table .unit-column {
+            width: 100px;
+        }
+
+        .inbox-decision {
+            margin-top: 18px;
+            padding: 14px;
+            border: 1px solid #e3e3e3;
+            background: #fafafa;
+        }
+
+        .inbox-decision .field {
+            margin-bottom: 12px;
+        }
+
+        .inbox-decision label {
+            margin-bottom: 5px;
+            color: #444;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .inbox-help {
+            margin: 3px 0 7px;
+            color: #747474;
+            font-size: 11px;
+        }
+
+        .inbox-decision select,
+        .inbox-decision textarea {
+            padding: 7px 10px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            background: #fff;
+            font-size: 12px;
+        }
+
+        .inbox-officer-field {
+            max-width: 420px;
+        }
+
+        .inbox-decision textarea {
+            display: block;
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        .inbox-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .inbox-actions button {
+            min-height: 36px;
+            padding: 7px 13px;
+            border-radius: 2px;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        .inbox-actions .secondary {
+            border: 1px solid #d5d5d5;
+            background: #eee;
+            color: #454545;
+        }
+
+        .inbox-actions .danger {
+            border: 1px solid #e8c9ce;
+            background: #fff;
+            color: #b42335;
+        }
+
+        .inbox-actions button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .inbox-empty {
+            padding: 28px 16px;
+            border-top: 1px solid var(--inbox-border);
+            border-bottom: 1px solid var(--inbox-border);
+            background: #f7f7f7;
+            color: #666;
+            text-align: center;
+        }
+
+        .inbox-pagination {
+            margin-top: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .inbox-meta {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .inbox-heading h1 {
+                font-size: 19px;
+            }
+
+            .inbox-task-header,
+            .inbox-task-body {
+                padding: 12px;
+            }
+
+            .inbox-meta {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+            }
+
+            .inbox-meta>div {
+                display: flex;
+                align-items: baseline;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .inbox-meta dt {
+                margin: 0;
+            }
+
+            .inbox-decision {
+                padding: 10px;
+            }
+        }
+    </style>
+
+    @stack('styles')
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="app-sidebar" aria-label="منوی اصلی">
+            <div class="sidebar-content">
+                <div class="app-brand">
+                    <div class="brand-symbol" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 7h12l1 14H5L6 7Z" />
+                            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                        </svg>
+                    </div>
+
+                    <div>
+                        <div class="brand-name">سامانه خرید</div>
+                        <div class="brand-subtitle">پرتال داخلی سازمان</div>
+                    </div>
+                </div>
+
+                @auth
+                    <div class="sidebar-user">
+                        <div class="user-caption">کاربر سامانه</div>
+                        <div class="user-name">{{ auth()->user()->name }}</div>
+                    </div>
+
+                    <div class="menu-caption">مدیریت درخواست‌ها</div>
+
+                    <nav class="sidebar-nav" aria-label="صفحات خرید">
+                        <a href="{{ route('purchase-requests.create') }}" wire:navigate @class([
+                            'menu-link',
+                            'is-active' => request()->routeIs('purchase-requests.create'),
+                        ])
+                            @if (request()->routeIs('purchase-requests.create')) aria-current="page" @endif>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                aria-hidden="true">
+                                <rect x="4" y="4" width="16" height="16" rx="4" />
+                                <path d="M12 8v8M8 12h8" />
+                            </svg>
+                            <span>ثبت درخواست</span>
+                        </a>
+
+                        <a href="{{ route('purchase-requests.mine') }}" wire:navigate @class([
+                            'menu-link',
+                            'is-active' => request()->routeIs(
+                                'purchase-requests.mine',
+                                'purchase-requests.edit'),
+                        ])
+                            @if (request()->routeIs('purchase-requests.mine', 'purchase-requests.edit')) aria-current="page" @endif>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                aria-hidden="true">
+                                <rect x="5" y="3" width="14" height="18" rx="3" />
+                                <path d="M9 8h6M9 12h6M9 16h4" />
+                            </svg>
+                            <span>درخواست‌های من</span>
+                        </a>
+
+                        <a href="{{ route('purchase-requests.inbox') }}" wire:navigate @class([
+                            'menu-link',
+                            'is-active' => request()->routeIs('purchase-requests.inbox'),
+                        ])
+                            @if (request()->routeIs('purchase-requests.inbox')) aria-current="page" @endif>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                aria-hidden="true">
+                                <path d="M4 5h16v15H4zM4 13h5l2 3h2l2-3h5" />
+                            </svg>
+                            <span>کارتابل</span>
+                        </a>
+
+                        <a href="{{ route('purchase-requests.alerts') }}" wire:navigate @class([
+                            'menu-link',
+                            'is-active' => request()->routeIs('purchase-requests.alerts'),
+                        ])
+                            @if (request()->routeIs('purchase-requests.alerts')) aria-current="page" @endif>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" aria-hidden="true">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z" />
+                                <path d="M10 21h4" />
+                            </svg>
+                            <span>اعلان‌ها</span>
+                        </a>
+                    </nav>
+
+                    <div class="sidebar-bottom">
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="logout-button">
+                                خروج از حساب کاربری
+                            </button>
+                        </form>
+
+                        <div class="sidebar-note">سامانه داخلی مدیریت خرید</div>
+                    </div>
+                @endauth
+            </div>
+        </aside>
+
+        <main class="app-main" id="main-content">
+            <div class="container">
+                {{ $slot }}
+            </div>
+        </main>
+    </div>
+
+    @livewireScripts
+    @stack('scripts')
+</body>
+
+</html>

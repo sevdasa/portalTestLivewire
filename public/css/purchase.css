@@ -1,0 +1,4856 @@
+:root {
+    --brand: #c0263a;
+    --brand-dark: #a51f31;
+    --text: #303436;
+    --muted: #727272;
+    --border: #dedede;
+    --background: #f6f6f6;
+    --sidebar: #b3b1b2;
+    --inbox-border: #dedede;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+a {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #d5828e;
+    outline-offset: 3px;
+}
+
+.app-shell {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 24px;
+    min-height: 100vh;
+    padding: 10px 12px 0;
+}
+
+.app-sidebar {
+    background: var(--sidebar);
+}
+
+.sidebar-content {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 10px);
+    max-height: 100vh;
+    padding: 7px;
+    overflow-y: auto;
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 142px;
+    padding: 0 12px 16px;
+    border-bottom: 1px solid #fff;
+    background: linear-gradient(180deg, #f5dad1 0%, #cd3333 100%);
+}
+
+.company-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    flex-shrink: 0;
+    order: 2;
+    width: 82px;
+    height: 105px;
+    padding: 10px;
+    border-radius: 0 0 23px 23px;
+    background: #fff;
+    color: var(--brand);
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.company-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.brand-copy {
+    min-width: 0;
+    padding-top: 20px;
+}
+
+.brand-name {
+    color: #fff;
+    font-size: 23px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.brand-subtitle {
+    margin-top: 4px;
+    color: #fff;
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 76px;
+    padding: 10px 12px;
+    background: #cd3333;
+    color: #fff;
+}
+
+.user-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 52px;
+    border: 1px solid rgb(255 255 255 / 55%);
+    background: rgb(255 255 255 / 12%);
+}
+
+.user-avatar svg {
+    width: 32px;
+    height: 32px;
+}
+
+.user-info {
+    min-width: 0;
+}
+
+.user-name {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.user-caption {
+    margin-top: 3px;
+    color: #f4dedb;
+    font-size: 10px;
+}
+
+.account-toolbar {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    min-height: 40px;
+    margin-bottom: 22px;
+    background: #f6f6f6;
+}
+
+.account-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    color: #666;
+    font-size: 10px;
+}
+
+.account-status > span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #537b5a;
+}
+
+.account-toolbar form {
+    display: flex;
+    margin: 0;
+}
+
+.account-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 76px;
+    padding: 6px 10px;
+    border: 0;
+    border-right: 1px solid #dadada;
+    border-radius: 0;
+    background: transparent;
+    color: #6d6e71;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.account-action svg {
+    width: 25px;
+    height: 25px;
+}
+
+.account-action:hover {
+    background: #fff;
+    color: var(--brand);
+}
+
+.menu-caption {
+    margin: 0 0 10px;
+    padding: 4px 7px 7px;
+    border-bottom: 1px solid var(--brand);
+    color: var(--brand);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 7px;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 45px;
+    padding: 9px 12px;
+    border: 1px solid #ededed;
+    border-right: 3px solid transparent;
+    background: #f6f6f6;
+    color: #303436;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background-color .15s, color .15s;
+}
+
+.menu-link svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: #6d6e71;
+}
+
+.menu-link:hover,
+.menu-link.is-active {
+    border-right-color: var(--brand);
+    background: #fff;
+    color: var(--brand);
+}
+
+.menu-link:hover svg,
+.menu-link.is-active svg {
+    color: var(--brand);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 28px;
+}
+
+.sidebar-note {
+    padding: 12px 4px;
+    color: #535353;
+    font-size: 10px;
+    text-align: center;
+}
+
+.app-main {
+    min-width: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 28px 16px 40px;
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: 23px;
+    line-height: 1.6;
+}
+
+h2 {
+    font-size: 17px;
+}
+
+h3 {
+    font-size: 14px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    background: #fff;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 700;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 11px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    background: #fff;
+    color: var(--text);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    accent-color: var(--brand);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--brand);
+    outline: 2px solid #f4dce1;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: var(--brand);
+    color: #fff;
+}
+
+.primary:hover:not(:disabled) {
+    background: var(--brand-dark);
+}
+
+.secondary {
+    background: #ededed;
+    color: #505050;
+}
+
+.danger {
+    background: #fff0f2;
+    color: #b42335;
+}
+
+.error {
+    margin-top: 5px;
+    color: #b42335;
+    font-size: 12px;
+}
+
+.success {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-right: 3px solid #53845d;
+    background: #edf8ef;
+    color: #166534;
+}
+
+.item {
+    margin-bottom: 14px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    background: #fff;
+}
+
+.item-header,
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.item-header {
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.actions {
+    justify-content: flex-start;
+    margin-top: 14px;
+}
+
+.item-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+}
+
+@media (max-width: 1050px) {
+    .app-shell {
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .container {
+        padding: 24px 10px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 760px) {
+    .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding: 0;
+    }
+
+    .sidebar-content {
+        position: static;
+        min-height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .app-brand {
+        min-height: 120px;
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    .company-logo {
+        order: 0;
+        width: 75px;
+        height: 95px;
+    }
+
+    .sidebar-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .account-toolbar {
+        margin-bottom: 14px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .container {
+        padding: 24px 14px;
+    }
+
+    .item-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-link {
+        transition: none;
+    }
+}
+
+
+        /* کارتابل با سبک تخت اینترانت */
+        .purchase-inbox {
+            --inbox-border: #dedede;
+            color: #383838;
+        }
+
+        .inbox-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .inbox-heading h1 {
+            margin: 0;
+            color: #c0263a;
+            font-size: 21px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .inbox-heading::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #c0263a;
+            opacity: .5;
+        }
+
+        .inbox-task {
+            margin-bottom: 24px;
+            border: 1px solid var(--inbox-border);
+            background: #fff;
+        }
+
+        .inbox-task-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--inbox-border);
+            border-right: 4px solid #c0263a;
+            background: #f1f1f1;
+        }
+
+        .inbox-task-header h2 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .inbox-status {
+            padding: 3px 9px;
+            border: 1px solid #d1d1d1;
+            background: #fff;
+            color: #555;
+            font-size: 11px;
+        }
+
+        .inbox-task-body {
+            padding: 16px;
+        }
+
+        .inbox-meta {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 0;
+        }
+
+        .inbox-meta>div {
+            min-width: 0;
+        }
+
+        .inbox-meta dt {
+            margin-bottom: 3px;
+            color: #727272;
+            font-size: 11px;
+        }
+
+        .inbox-meta dd {
+            margin: 0;
+            color: #333;
+            font-size: 12px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .inbox-description {
+            margin: 14px 0 0;
+            padding: 12px;
+            border-right: 2px solid #bcbec0;
+            background: #f7f7f7;
+            color: #555;
+            font-size: 12px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .inbox-section-title {
+            margin: 20px 0 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--inbox-border);
+            color: #a51f31;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .inbox-table-scroll {
+            overflow-x: auto;
+        }
+
+        .inbox-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 12px;
+        }
+
+        .inbox-table th,
+        .inbox-table td {
+            padding: 9px 12px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .inbox-table th {
+            background: #eee;
+            color: #555;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .inbox-table td {
+            overflow-wrap: anywhere;
+        }
+
+        .inbox-table tbody tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        .inbox-table .number-column {
+            width: 55px;
+        }
+
+        .inbox-table .quantity-column,
+        .inbox-table .unit-column {
+            width: 100px;
+        }
+
+        .inbox-decision {
+            margin-top: 18px;
+            padding: 14px;
+            border: 1px solid #e3e3e3;
+            background: #fafafa;
+        }
+
+        .inbox-decision .field {
+            margin-bottom: 12px;
+        }
+
+        .inbox-decision label {
+            margin-bottom: 5px;
+            color: #444;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .inbox-help {
+            margin: 3px 0 7px;
+            color: #747474;
+            font-size: 11px;
+        }
+
+        .inbox-decision select,
+        .inbox-decision textarea {
+            padding: 7px 10px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            background: #fff;
+            font-size: 12px;
+        }
+
+        .inbox-officer-field {
+            max-width: 420px;
+        }
+
+        .inbox-decision textarea {
+            display: block;
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        .inbox-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .inbox-actions button {
+            min-height: 36px;
+            padding: 7px 13px;
+            border-radius: 2px;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        .inbox-actions .secondary {
+            border: 1px solid #d5d5d5;
+            background: #eee;
+            color: #454545;
+        }
+
+        .inbox-actions .danger {
+            border: 1px solid #e8c9ce;
+            background: #fff;
+            color: #b42335;
+        }
+
+        .inbox-actions button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .inbox-empty {
+            padding: 28px 16px;
+            border-top: 1px solid var(--inbox-border);
+            border-bottom: 1px solid var(--inbox-border);
+            background: #f7f7f7;
+            color: #666;
+            text-align: center;
+        }
+
+        .inbox-pagination {
+            margin-top: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .inbox-meta {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .inbox-heading h1 {
+                font-size: 19px;
+            }
+
+            .inbox-task-header,
+            .inbox-task-body {
+                padding: 12px;
+            }
+
+            .inbox-meta {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+            }
+
+            .inbox-meta>div {
+                display: flex;
+                align-items: baseline;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .inbox-meta dt {
+                margin: 0;
+            }
+
+            .inbox-decision {
+                padding: 10px;
+            }
+        }
+/* صفحات هماهنگ با کارتابل */
+.purchase-page {
+    color: #383838;
+}
+
+.purchase-page .page-intro {
+    margin: -8px 0 20px;
+    color: #727272;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.purchase-page .page-panel {
+    margin-bottom: 24px;
+    border: 1px solid #dedede;
+    background: #fff;
+}
+
+.purchase-page .page-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    border-right: 4px solid #c0263a;
+    border-bottom: 1px solid #dedede;
+    background: #f1f1f1;
+}
+
+.purchase-page .page-panel-header h2,
+.purchase-page .page-panel-header h3 {
+    margin: 0;
+    color: #383838;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.purchase-page .page-panel-body {
+    padding: 16px;
+}
+
+.purchase-page .page-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr);
+    gap: 16px;
+}
+
+.purchase-page .page-field {
+    min-width: 0;
+    margin-bottom: 14px;
+}
+
+.purchase-page .page-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #444;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.purchase-page .page-field input,
+.purchase-page .page-field textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+    font-size: 12px;
+}
+
+.purchase-page .page-field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.purchase-page .page-field input:focus,
+.purchase-page .page-field textarea:focus {
+    border-color: #a51f31;
+    outline: 2px solid rgb(192 38 58 / 12%);
+    outline-offset: 1px;
+}
+
+.purchase-page .page-field .error {
+    margin-top: 6px;
+}
+
+.purchase-page .page-item {
+    margin-bottom: 14px;
+    border: 1px solid #e3e3e3;
+    background: #fafafa;
+}
+
+.purchase-page .page-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e3e3e3;
+    background: #f1f1f1;
+    font-size: 12px;
+}
+
+.purchase-page .page-item-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px;
+}
+
+.purchase-page .page-item-grid .page-field {
+    margin-bottom: 0;
+}
+
+.purchase-page .page-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.purchase-page .page-actions button,
+.purchase-page .page-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: 7px 13px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.purchase-page .primary {
+    border-color: #a51f31;
+    background: #b42335;
+    color: #fff;
+}
+
+.purchase-page .secondary {
+    border-color: #d5d5d5;
+    background: #eee;
+    color: #454545;
+}
+
+.purchase-page .danger {
+    border-color: #e8c9ce;
+    background: #fff;
+    color: #b42335;
+}
+
+.purchase-page button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.purchase-page .page-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: #666;
+    font-size: 12px;
+}
+
+.purchase-page .page-count {
+    padding: 2px 10px;
+    border: 1px solid #dedede;
+    background: #f1f1f1;
+    color: #a51f31;
+    font-weight: 700;
+}
+
+.purchase-page .page-message {
+    margin: 0;
+    color: #444;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.purchase-page .page-small {
+    margin: 10px 0 0;
+    color: #727272;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.purchase-page .page-details {
+    border-top: 1px solid #dedede;
+}
+
+.purchase-page .page-details > summary {
+    padding: 11px 16px;
+    background: #f7f7f7;
+    color: #a51f31;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.purchase-page .page-details > summary:focus-visible {
+    outline: 2px solid #a51f31;
+    outline-offset: -2px;
+}
+
+.purchase-page .page-details-body {
+    padding: 0 16px 16px;
+}
+
+.purchase-page .page-workflow-item {
+    margin-bottom: 10px;
+    padding: 12px;
+    border: 1px solid #e3e3e3;
+    border-right: 3px solid #bcbec0;
+    background: #fafafa;
+}
+
+.purchase-page .page-workflow-item.is-pending {
+    border-right-color: #c0263a;
+    background: #fff8f9;
+}
+
+.purchase-page .page-workflow-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.purchase-page .page-workflow-comment {
+    margin: 10px 0 0;
+    padding: 10px;
+    border-right: 2px solid #ccc;
+    background: #fff;
+    color: #555;
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.purchase-page .page-empty-title {
+    margin: 0 0 8px;
+    color: #555;
+    font-size: 14px;
+}
+
+.purchase-page .page-empty-text {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+@media (max-width: 640px) {
+    .purchase-page .page-form-grid,
+    .purchase-page .page-item-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .purchase-page .page-panel-header,
+    .purchase-page .page-panel-body {
+        padding: 12px;
+    }
+
+    .purchase-page .page-details-body {
+        padding: 0 12px 12px;
+    }
+}
+/* new */
+/* زیرمنوی خرید ـ در تمام صفحات */
+.purchase-menu {
+    min-width: 0;
+}
+
+.purchase-menu > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.purchase-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.purchase-menu-chevron {
+    margin-inline-start: auto;
+    transition: transform .15s;
+}
+
+.purchase-menu[open] .purchase-menu-chevron {
+    transform: rotate(180deg);
+}
+
+.purchase-submenu {
+    display: grid;
+    gap: 1px;
+    margin: 0 14px 8px 0;
+    padding: 5px 10px 5px 0;
+    border-right: 1px solid #c0263a;
+}
+
+.purchase-submenu-link {
+    padding: 9px 13px;
+    background: #eeeeef;
+    color: #555;
+    font-size: 11px;
+}
+
+.purchase-submenu-link:hover,
+.purchase-submenu-link.is-active {
+    background: #fff;
+    color: #c0263a;
+}
+
+/* حساب کاربری با ساختار نمونه */
+.reference-sidebar-user {
+    position: relative;
+    justify-content: flex-start;
+    min-height: 88px;
+    padding: 10px 88px 10px 12px;
+    background: #d97073;
+}
+
+.reference-user-copy {
+    width: 100%;
+    text-align: right;
+}
+
+.reference-sidebar-user .user-caption {
+    color: #e6e6e6;
+}
+
+.reference-user-photo {
+    position: absolute;
+    z-index: 1;
+    right: 8px;
+    top: 8px;
+    width: 70px;
+    height: 104px;
+    border: 3px solid #fff;
+    background: #e2e4e6;
+    color: #777;
+}
+
+.reference-user-photo img,
+.reference-user-photo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.reference-account-toolbar {
+    direction: ltr;
+    justify-content: flex-start;
+    min-height: 39px;
+    margin-bottom: 22px;
+    background: #f6f6f6;
+}
+
+.reference-account-toolbar form {
+    display: flex;
+}
+
+.reference-account-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-height: 39px;
+    padding: 5px;
+    border: 0;
+    border-right: 1px solid #d2d2d2;
+    border-radius: 0;
+    background: transparent;
+    color: #6d6e71;
+}
+
+.reference-account-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.reference-account-icon:hover:not(:disabled) {
+    color: #b31b32;
+    background: #fff;
+}
+
+.reference-account-icon:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.reference-account-spacer {
+    flex: 1;
+}
+
+/* صفحهٔ اصلی */
+.portal-home-body {
+    --brand: #c0263a;
+    --sidebar: #bcbec0;
+    background: #fff;
+}
+
+.portal-home-body .app-shell {
+    grid-template-columns: minmax(290px, 32%) minmax(0, 1fr);
+    gap: 22px;
+    padding: 5px 17px 0 23px;
+}
+
+.portal-home-body .app-sidebar {
+    background: #bcbec0;
+}
+
+.portal-home-body .container {
+    max-width: none;
+    padding: 12px 0 30px;
+}
+
+.portal-home-body .app-brand {
+    min-height: 190px;
+}
+
+.portal-home-body .brand-name {
+    font-size: clamp(23px, 2vw, 36px);
+}
+
+.portal-home-body .brand-subtitle {
+    color: #e6e6e6;
+    font-size: 11px;
+}
+
+.reference-home {
+    color: #555;
+    font-size: 12px;
+}
+
+.reference-symbols {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.reference-icon {
+    display: block;
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.reference-datebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    padding: 5px 0 12px;
+    border-bottom: 1px solid #eee;
+    color: #888;
+    font-size: 10px;
+}
+
+.reference-demo {
+    margin-inline-start: auto;
+    color: #a47b3c;
+}
+
+.reference-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 18px;
+    padding-top: 14px;
+}
+
+.reference-hero-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 8px 0;
+}
+
+.reference-hero h1 {
+    margin: 0 0 18px;
+    color: #292929;
+    font-size: clamp(16px, 1.35vw, 23px);
+    line-height: 1.9;
+}
+
+.reference-hero-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #e5e5e5;
+    color: #999;
+    font-size: 10px;
+}
+
+.reference-hero-meta > span:first-child {
+    color: #c0263a;
+}
+
+.reference-hero-copy p {
+    color: #777;
+    font-size: 11px;
+    line-height: 2.2;
+}
+
+.reference-story summary {
+    color: #c0263a;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.reference-slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.reference-slider-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #777;
+}
+
+.reference-slider-dots .active {
+    background: #c0263a;
+}
+
+.reference-hero-image {
+    min-width: 0;
+    min-height: 285px;
+    background: #eee;
+}
+
+.reference-hero-image > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 285px;
+    object-fit: cover;
+}
+
+.reference-photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    min-height: 285px;
+    background: #e5e7e9;
+    color: #7c8389;
+}
+
+.reference-photo-placeholder span {
+    direction: ltr;
+    font-size: 11px;
+}
+
+.reference-news-ticker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 5px 10px;
+    background: #eee;
+    color: #888;
+    font-size: 10px;
+}
+
+.reference-ticker-label {
+    flex-shrink: 0;
+    color: #c0263a;
+}
+
+.reference-main-services {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    padding: 20px 0;
+}
+
+.reference-main-services button,
+.reference-other-services button {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 7px 3px;
+    border: 0;
+    background: transparent;
+    color: #777;
+    font-size: 10px;
+    text-align: center;
+}
+
+.reference-main-services button:disabled,
+.reference-other-services button:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.reference-section {
+    margin-top: 16px;
+}
+
+.reference-section-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.reference-section-title h2 {
+    flex-shrink: 0;
+    margin: 0;
+    color: #c0263a;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.reference-section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e4e4e4;
+}
+
+.reference-section-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-right: 11px solid transparent;
+    border-bottom: 11px solid #c0263a;
+}
+
+.reference-news-row {
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.reference-news-row summary {
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr) 86px 85px;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 5px 0;
+    list-style: none;
+    cursor: pointer;
+}
+
+.reference-news-row summary::-webkit-details-marker {
+    display: none;
+}
+
+.reference-new {
+    color: #eb6209;
+    font-size: 10px;
+}
+
+.reference-row-title {
+    min-width: 0;
+    color: #555;
+    font-size: 11px;
+}
+
+.reference-row-date {
+    border-right: 1px solid #ccc;
+    color: #888;
+    text-align: center;
+    font-size: 10px;
+}
+
+.reference-news-category {
+    padding: 2px 5px;
+    background: #c0263a;
+    color: #fff;
+    font-size: 10px;
+    text-align: center;
+}
+
+.reference-news-row > p {
+    margin: 0 45px 10px 0;
+    padding: 10px;
+    background: #f7f7f7;
+    color: #777;
+    font-size: 11px;
+}
+
+.reference-news-row[open] .reference-row-title {
+    color: #c0263a;
+}
+
+.reference-greetings {
+    margin-top: 28px;
+}
+
+.reference-greetings h2 {
+    color: #d18a43;
+}
+
+.reference-greeting-row {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) 100px;
+    align-items: center;
+    gap: 12px;
+    min-height: 37px;
+    border-bottom: 1px solid #eee;
+    font-size: 11px;
+}
+
+.reference-greeting-row > span:first-child {
+    color: #79846b;
+}
+
+.reference-greeting-row p {
+    margin: 8px 0;
+}
+
+.reference-greeting-date {
+    padding: 2px 5px;
+    background: #eee;
+    color: #888;
+    font-size: 10px;
+    text-align: center;
+}
+
+.reference-other-title h2 {
+    color: #888;
+}
+
+.reference-other-services {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    padding: 15px 0;
+}
+
+.reference-other-services button {
+    color: #c85b62;
+}
+
+.reference-other-icon {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    max-width: 100%;
+    background: #f0f0f0;
+}
+
+.reference-other-icon .reference-icon {
+    width: 43px;
+    height: 43px;
+}
+
+@media (max-width: 1100px) {
+    .portal-home-body .app-shell {
+        grid-template-columns: 290px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .reference-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reference-hero-image {
+        grid-row: 1;
+    }
+
+    .reference-main-services,
+    .reference-other-services {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .portal-home-body .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0;
+        gap: 0;
+    }
+
+    .portal-home-body .container {
+        padding: 18px 14px;
+    }
+
+    .portal-home-body .app-brand {
+        min-height: 130px;
+    }
+
+    .reference-news-row summary {
+        grid-template-columns: 28px minmax(0, 1fr) 76px;
+        gap: 6px;
+    }
+
+    .reference-news-category {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .reference-greeting-row {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .reference-greeting-date {
+        grid-column: 2;
+        justify-self: end;
+        margin-bottom: 6px;
+    }
+
+    .reference-datebar {
+        gap: 8px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .purchase-menu-chevron {
+        transition: none;
+    }
+}
+/* =====================================================
+   صفحهٔ اصلی ـ ستون محتوای طرح مرجع
+   ===================================================== */
+
+.portal-home-body {
+    background: #fff;
+}
+
+.portal-home-body .app-shell {
+    grid-template-columns: minmax(270px, 32%) minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+    padding: 5px 17px 0 23px;
+}
+
+.portal-home-body .app-main {
+    min-width: 0;
+    background: #fff;
+}
+
+.portal-home-body .container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 12px 0 36px;
+    box-sizing: border-box;
+}
+
+.home-symbols {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.portal-front {
+    min-width: 0;
+    background: #fff;
+    color: #555;
+    font-size: 12px;
+}
+
+.portal-front,
+.portal-front * {
+    box-sizing: border-box;
+}
+
+.home-icon {
+    display: block;
+    width: 42px;
+    height: 42px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* تاریخ */
+.home-dateline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    min-height: 35px;
+    padding: 5px 2px 10px;
+    border-bottom: 1px solid #ededed;
+    color: #888;
+    font-size: 10px;
+}
+
+.home-demo-label {
+    margin-inline-start: auto;
+    color: #9b805c;
+    font-size: 9px;
+}
+
+/* خبر شاخص */
+.home-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 5px;
+}
+
+.home-feature-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 15px 0 10px;
+}
+
+.home-feature-copy h1 {
+    margin: 0;
+    color: #222;
+    font-size: clamp(16px, 1.4vw, 23px);
+    font-weight: 700;
+    line-height: 1.9;
+}
+
+.home-feature-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #e8e8e8;
+    color: #888;
+    font-size: 10px;
+}
+
+.home-feature-category {
+    margin-inline-end: auto;
+    color: #c0263a;
+    font-weight: 700;
+}
+
+.home-feature-copy p {
+    margin: 13px 0 0;
+    color: #777;
+    font-size: 11px;
+    line-height: 2.2;
+}
+
+.home-feature-details {
+    margin-top: 10px;
+}
+
+.home-feature-details summary {
+    width: fit-content;
+    color: #c0263a;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.home-feature-details p {
+    padding: 8px;
+    background: #f7f7f7;
+}
+
+.home-feature-media {
+    min-width: 0;
+    min-height: 285px;
+    background: #eee;
+}
+
+.home-feature-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 285px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.home-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    min-height: 285px;
+    padding: 20px;
+    background: #e7e9eb;
+    color: #7b8187;
+    text-align: center;
+}
+
+.home-image-placeholder span {
+    font-size: 11px;
+}
+
+.home-feature-dots {
+    display: flex;
+    direction: ltr;
+    justify-content: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.home-feature-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #666;
+}
+
+.home-feature-dots .is-current {
+    background: #c0263a;
+}
+
+/* تیترهای زیر خبر */
+.home-ticker {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 12px;
+    padding: 5px 8px;
+    background: #ededed;
+    color: #888;
+    font-size: 9px;
+    line-height: 1.8;
+    overflow: hidden;
+}
+
+.home-ticker > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.home-ticker > span::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border: 1px solid #aaa;
+    border-radius: 50%;
+}
+
+/* سامانه‌های سازمانی */
+.home-services {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    padding: 22px 0 20px;
+}
+
+.home-service {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+    padding: 0 3px;
+    border: 0;
+    background: transparent;
+    color: #747773;
+    font: inherit;
+    font-size: 10px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.home-service:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+/* عنوان بخش‌ها */
+.home-section {
+    margin-top: 14px;
+}
+
+.home-section-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+    margin-bottom: 6px;
+}
+
+.home-section-heading h2 {
+    flex-shrink: 0;
+    margin: 0;
+    color: #c0263a;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+.home-section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e6e6e6;
+}
+
+.home-section-heading::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-right: 12px solid transparent;
+    border-bottom: 12px solid #c0263a;
+    transform: translateY(-100%);
+}
+
+/* اخبار */
+.home-news-item {
+    border-bottom: 1px solid #e9e9e9;
+}
+
+.home-news-item summary {
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr) 94px 88px;
+    align-items: center;
+    gap: 10px;
+    min-height: 39px;
+    padding: 5px 0;
+    list-style: none;
+    cursor: pointer;
+}
+
+.home-news-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.home-news-item summary::marker {
+    content: "";
+}
+
+.home-news-new {
+    color: #df741c;
+    font-size: 10px;
+    text-align: center;
+}
+
+.home-news-title {
+    min-width: 0;
+    padding-inline-start: 10px;
+    border-inline-start: 1px solid #ddd;
+    color: #555;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.home-news-date {
+    padding: 0 8px;
+    border-inline-start: 1px solid #ccc;
+    color: #888;
+    font-size: 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.home-news-category {
+    display: block;
+    padding: 3px 6px;
+    background: #c0263a;
+    color: #fff;
+    font-size: 10px;
+    text-align: center;
+}
+
+.home-news-category.is-group {
+    background: #fff;
+    color: #c0263a;
+}
+
+.home-news-item summary:hover .home-news-title,
+.home-news-item[open] .home-news-title {
+    color: #c0263a;
+}
+
+.home-news-description {
+    margin: 0 45px 10px 0;
+    padding: 12px;
+    background: #f7f7f7;
+    color: #777;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.home-news-item summary:focus-visible,
+.home-feature-details summary:focus-visible {
+    outline: 2px solid #c0263a;
+    outline-offset: 2px;
+}
+
+/* تبریک و تسلیت */
+.home-greetings {
+    margin-top: 35px;
+}
+
+.home-greetings .home-section-heading h2 {
+    color: #cc873e;
+}
+
+.home-greeting {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr) 105px;
+    align-items: center;
+    gap: 12px;
+    min-height: 37px;
+    border-bottom: 1px solid #e9e9e9;
+    font-size: 11px;
+}
+
+.home-greeting-type {
+    color: #74806a;
+    text-align: center;
+}
+
+.home-greeting p {
+    margin: 7px 0;
+    padding-inline-start: 12px;
+    border-inline-start: 1px solid #ccc;
+    color: #555;
+    line-height: 1.9;
+}
+
+.home-greeting-date {
+    padding: 3px 6px;
+    background: #ededed;
+    color: #888;
+    font-size: 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* سایر خدمات */
+.home-other {
+    margin-top: 35px;
+}
+
+.home-other .home-section-heading h2 {
+    color: #888;
+}
+
+.home-other-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+    padding: 14px 4px 30px;
+}
+
+.home-other-service {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #c85c65;
+    font: inherit;
+    font-size: 10px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.home-other-service:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.home-other-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    padding: 10px;
+    background: #f0f0f0;
+}
+
+.home-other-icon .home-icon {
+    width: 100%;
+    height: 100%;
+}
+
+/* تبلت */
+@media (max-width: 1100px) {
+    .portal-home-body .app-shell {
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .home-feature {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-feature-media {
+        grid-row: 1;
+    }
+
+    .home-services,
+    .home-other-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 22px;
+    }
+
+    .home-news-item summary {
+        grid-template-columns: 28px minmax(0, 1fr) 78px;
+        gap: 6px;
+    }
+
+    .home-news-category {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .home-greeting {
+        grid-template-columns: 50px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .home-greeting-date {
+        grid-column: 2;
+        justify-self: end;
+        margin-bottom: 7px;
+    }
+}
+
+/* موبایل */
+@media (max-width: 760px) {
+    .portal-home-body .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding: 0;
+    }
+
+    .portal-home-body .container {
+        padding: 15px 14px 30px;
+    }
+
+    .home-dateline {
+        gap: 8px 12px;
+        font-size: 9px;
+    }
+
+    .home-feature-copy h1 {
+        font-size: 19px;
+    }
+
+    .home-feature-media,
+    .home-feature-media img,
+    .home-image-placeholder {
+        min-height: 220px;
+    }
+
+    .home-feature-meta {
+        margin-top: 12px;
+    }
+
+    .home-feature-copy p {
+        font-size: 12px;
+    }
+
+    .home-news-title,
+    .home-greeting p {
+        font-size: 11px;
+    }
+
+    .home-other-grid {
+        gap: 20px 12px;
+    }
+
+    .home-news-description {
+        margin-right: 0;
+    }
+}
+/* درخواست خرید در بخش سامانه‌های درخواست */
+.sidebar-purchase-service {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.sidebar-purchase-trigger {
+    position: relative;
+    width: calc((100% - 15px) / 4);
+    list-style: none;
+    cursor: pointer;
+}
+
+.sidebar-purchase-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.sidebar-purchase-trigger::marker {
+    content: "";
+}
+
+.sidebar-purchase-trigger svg {
+    width: 70%;
+    height: 70%;
+}
+
+.sidebar-purchase-label {
+    position: absolute;
+    right: 50%;
+    bottom: 4px;
+    width: max-content;
+    transform: translateX(50%);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.sidebar-purchase-service[open] .sidebar-purchase-trigger {
+    background: #fff;
+    color: #b31b32;
+}
+
+.sidebar-purchase-links {
+    gap: 3px;
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.sidebar-purchase-links .purchase-submenu-link {
+    display: block;
+    padding: 10px 12px;
+    background: #eee;
+    color: #555;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.sidebar-purchase-links .purchase-submenu-link:hover,
+.sidebar-purchase-links .purchase-submenu-link.is-active {
+    background: #fff;
+    color: #c0263a;
+}
+/* =====================================================
+   سامانه‌های درخواست ـ مطابق ساختار تصویر مرجع
+   ===================================================== */
+
+.portal-request-services {
+    --request-red: #c0263a;
+    --request-hover-red: #b31b32;
+
+    position: relative;
+    padding: 14px 12px 18px;
+    background: #b3b1b2;
+    overflow: visible;
+}
+
+.portal-request-services,
+.portal-request-services * {
+    box-sizing: border-box;
+}
+
+.portal-request-services .sidebar-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 15px;
+    padding: 0;
+}
+
+.portal-request-services .sidebar-section-heading h2 {
+    flex-shrink: 0;
+    margin: 0;
+    color: var(--request-red);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.9;
+}
+
+.portal-request-services .sidebar-section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--request-red);
+    opacity: 0.65;
+}
+
+/* چهار آیکون مرجع + آیکون خرید */
+.portal-request-icons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    gap: 5px;
+}
+
+.portal-request-item {
+    position: relative;
+    min-width: 0;
+}
+
+.portal-request-tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 7px;
+    border: 0;
+    border-radius: 0;
+    background: var(--request-red);
+    color: #fff;
+    font: inherit;
+    cursor: not-allowed;
+    transition:
+        background-color 160ms ease,
+        color 160ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.portal-request-tile > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 80px;
+    max-height: 80px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.portal-request-tile:hover,
+.portal-request-tile:focus-visible,
+.portal-request-tile.is-open {
+    background: #fff;
+    color: var(--request-hover-red);
+}
+
+.portal-request-tile:focus-visible {
+    outline: 2px solid var(--request-hover-red);
+    outline-offset: 3px;
+}
+
+/* نام سامانه هنگام قرار گرفتن ماوس یا فوکوس */
+.portal-request-tooltip {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 10px);
+    right: 50%;
+    width: max-content;
+    max-width: 210px;
+    padding: 5px 9px;
+    border: 1px solid #d9d6b5;
+    background: #fffde2;
+    color: #756f57;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.8;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(50%) translateY(-3px);
+    transition:
+        opacity 150ms ease,
+        transform 150ms ease,
+        visibility 150ms ease;
+}
+
+.portal-request-tooltip::before {
+    content: "";
+    position: absolute;
+    right: 50%;
+    bottom: 100%;
+    border-right: 5px solid transparent;
+    border-bottom: 5px solid #fffde2;
+    border-left: 5px solid transparent;
+    transform: translateX(50%);
+}
+
+.portal-request-tooltip small {
+    display: block;
+    color: #928c72;
+    font-size: 9px;
+}
+
+.portal-request-item:hover .portal-request-tooltip,
+.portal-request-item:focus-within .portal-request-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(50%) translateY(0);
+}
+
+/* جلوگیری از بیرون رفتن راهنمای آیکون‌های کناری */
+.portal-request-item:first-child .portal-request-tooltip {
+    right: 0;
+    transform: translateY(-3px);
+}
+
+.portal-request-item:first-child:hover .portal-request-tooltip,
+.portal-request-item:first-child:focus-within .portal-request-tooltip {
+    transform: translateY(0);
+}
+
+.portal-request-item:first-child .portal-request-tooltip::before {
+    right: 18px;
+    transform: none;
+}
+
+.portal-request-item:last-child .portal-request-tooltip {
+    right: auto;
+    left: 0;
+    transform: translateY(-3px);
+}
+
+.portal-request-item:last-child:hover .portal-request-tooltip,
+.portal-request-item:last-child:focus-within .portal-request-tooltip {
+    transform: translateY(0);
+}
+
+.portal-request-item:last-child .portal-request-tooltip::before {
+    right: auto;
+    left: 18px;
+    transform: none;
+}
+
+/* آیکون خرید قابل کلیک است */
+.portal-purchase-toggle {
+    cursor: pointer;
+}
+
+.portal-purchase-indicator {
+    position: absolute;
+    right: 50%;
+    bottom: 0;
+    display: block;
+    width: 13px;
+    height: 13px;
+    transform: translateX(50%);
+}
+
+.portal-purchase-indicator svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 160ms ease;
+}
+
+.portal-purchase-toggle.is-open .portal-purchase-indicator svg {
+    transform: rotate(180deg);
+}
+
+/* گزینه‌های خرید زیر ردیف آیکون‌ها */
+.portal-purchase-links {
+    display: grid;
+    gap: 4px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid rgb(255 255 255 / 45%);
+}
+
+.portal-purchase-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 39px;
+    padding: 8px 11px;
+    border-inline-start: 3px solid transparent;
+    background: rgb(255 255 255 / 72%);
+    color: #555;
+    font-size: 12px;
+    line-height: 1.8;
+    text-decoration: none;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+}
+
+.portal-purchase-link:hover,
+.portal-purchase-link.is-active {
+    border-inline-start-color: var(--request-red);
+    background: #fff;
+    color: var(--request-red);
+}
+
+.portal-purchase-link:focus-visible {
+    outline: 2px solid var(--request-red);
+    outline-offset: 2px;
+}
+
+.portal-purchase-link-arrow {
+    color: var(--request-red);
+    font-size: 21px;
+    line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portal-request-tile,
+    .portal-request-tooltip,
+    .portal-purchase-indicator svg,
+    .portal-purchase-link {
+        transition: none;
+    }
+}
+/* =====================================================
+   ارتفاع یکپارچهٔ سایدبار
+   ===================================================== */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+}
+
+.app-shell,
+.portal-home-body .app-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-items: stretch;
+}
+
+.app-shell > .app-sidebar {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100%;
+    max-height: none;
+}
+
+.app-sidebar > .sidebar-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    max-height: none;
+}
+
+.app-sidebar .sidebar-bottom {
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.app-main {
+    min-width: 0;
+}
+
+/* =====================================================
+   منوی کشویی سمت راست ـ طرح مرجع
+   ===================================================== */
+
+.portal-drawer-root {
+    --drawer-width: min(300px, calc(100vw - 54px));
+    --drawer-background: #59595b;
+    --drawer-text: #fff;
+    --drawer-hover: #ecebea;
+
+    direction: rtl;
+}
+
+/* دستگیرهٔ راست صفحه */
+.portal-drawer-handle {
+    position: fixed;
+    z-index: 1102;
+    top: 50%;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 200px;
+    padding: 0;
+    border: 0;
+    border-radius: 32px 0 0 32px;
+    background: var(--drawer-background);
+    color: #ddd;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition:
+        right 220ms ease,
+        background-color 160ms ease;
+}
+
+.portal-drawer-handle.is-open {
+    right: var(--drawer-width);
+}
+
+.portal-drawer-handle > svg {
+    width: 24px;
+    height: 34px;
+    transition: transform 220ms ease;
+}
+
+.portal-drawer-handle.is-open > svg {
+    transform: rotate(180deg);
+}
+
+.portal-drawer-handle:hover {
+    background: #48484a;
+    color: #fff;
+}
+
+.portal-drawer-handle:focus-visible {
+    outline: 2px solid #c0263a;
+    outline-offset: 3px;
+}
+
+/* راهنمای هاور */
+.portal-drawer-hint {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 9px);
+    width: max-content;
+    padding: 5px 9px;
+    border-radius: 3px;
+    background: #59595b;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1.8;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50%);
+}
+
+.portal-drawer-handle:hover .portal-drawer-hint,
+.portal-drawer-handle:focus-visible .portal-drawer-hint {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* پوشش پشت منو */
+.portal-drawer-backdrop {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    background: rgb(0 0 0 / 22%);
+}
+
+/* بدنهٔ منوی کشویی */
+.portal-slide-menu {
+    position: fixed;
+    z-index: 1101;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    width: var(--drawer-width);
+    max-height: 100dvh;
+    padding: 0;
+    background: var(--drawer-background);
+    color: var(--drawer-text);
+    box-shadow: -8px 0 24px rgb(0 0 0 / 15%);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #929294 #59595b;
+}
+
+.portal-slide-menu,
+.portal-slide-menu * {
+    box-sizing: border-box;
+}
+
+.portal-drawer-enter {
+    transition: transform 220ms ease;
+}
+
+.portal-drawer-hidden {
+    transform: translateX(100%);
+}
+
+.portal-drawer-visible {
+    transform: translateX(0);
+}
+
+/* لوگوی بالای منو */
+.portal-drawer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 140px;
+    padding: 22px 18px;
+    text-align: center;
+}
+
+.portal-drawer-brand img {
+    display: block;
+    width: 110px;
+    max-height: 70px;
+    object-fit: contain;
+}
+
+.portal-drawer-brand strong {
+    font-size: 30px;
+    line-height: 1.5;
+}
+
+.portal-drawer-brand > span {
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* گروه‌های اصلی */
+.portal-drawer-groups {
+    border-top: 1px solid rgb(255 255 255 / 25%);
+}
+
+.portal-drawer-group {
+    border-bottom: 1px solid rgb(255 255 255 / 25%);
+}
+
+.portal-drawer-group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 47px;
+    padding: 11px 16px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.9;
+    text-align: right;
+    cursor: pointer;
+}
+
+.portal-drawer-group-toggle:hover,
+.portal-drawer-group-toggle.is-active {
+    background: var(--drawer-hover);
+    color: #59595b;
+}
+
+.portal-drawer-chevron {
+    font-size: 23px;
+    line-height: 1;
+    transition: transform 160ms ease;
+}
+
+.portal-drawer-group-toggle.is-active .portal-drawer-chevron {
+    transform: rotate(-90deg);
+}
+
+/* زیرمنوها */
+.portal-drawer-submenu {
+    margin: 5px 9px 10px;
+    padding: 5px 8px;
+    border-radius: 13px;
+    background: #505052;
+}
+
+.portal-drawer-item,
+.portal-drawer-nested > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 41px;
+    margin: 0;
+    padding: 9px 10px;
+    border: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.9;
+    text-align: right;
+    text-decoration: none;
+}
+
+.portal-drawer-item:last-child {
+    border-bottom: 0;
+}
+
+.portal-drawer-item:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.portal-drawer-item:hover,
+.portal-drawer-item.is-current,
+.portal-drawer-nested > summary:hover {
+    background: #ecebea;
+    color: #59595b;
+}
+
+.portal-drawer-nested > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.portal-drawer-nested > summary::-webkit-details-marker {
+    display: none;
+}
+
+.portal-drawer-nested > summary::marker {
+    content: "";
+}
+
+.portal-drawer-nested[open] > summary {
+    background: #e2e0df;
+    color: #59595b;
+}
+
+.portal-drawer-nested-items {
+    margin: 5px 9px 8px 0;
+    border-inline-start: 2px solid #aaa;
+}
+
+.portal-drawer-nested-items .portal-drawer-item {
+    padding-inline-start: 13px;
+}
+
+.portal-slide-menu a:focus-visible,
+.portal-slide-menu button:focus-visible,
+.portal-slide-menu summary:focus-visible {
+    position: relative;
+    outline: 2px solid #fff;
+    outline-offset: -3px;
+}
+
+/* پایین منو */
+.portal-drawer-footer {
+    margin-top: auto;
+    padding: 0 12px 20px;
+}
+
+.portal-drawer-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 18px 0;
+}
+
+.portal-drawer-shortcuts button {
+    min-width: 0;
+    padding: 0 5px;
+    border: 0;
+    border-inline-end: 1px solid rgb(255 255 255 / 30%);
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 9px;
+    line-height: 1.9;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.portal-drawer-shortcuts button:last-child {
+    border-inline-end: 0;
+}
+
+.portal-drawer-utilities {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 14px 0;
+    border-top: 1px solid rgb(255 255 255 / 25%);
+    border-bottom: 1px solid rgb(255 255 255 / 25%);
+}
+
+.portal-drawer-utilities button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 9px;
+    line-height: 1.8;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.portal-drawer-utilities svg {
+    width: 29px;
+    height: 29px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.portal-drawer-social {
+    padding-top: 17px;
+    text-align: center;
+}
+
+.portal-drawer-social > span {
+    font-size: 10px;
+}
+
+.portal-drawer-social > div {
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+    margin-top: 13px;
+}
+
+.portal-drawer-social button {
+    width: 23px;
+    height: 23px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.portal-drawer-social svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.portal-drawer-demo {
+    display: block;
+    margin-top: 17px;
+    color: #ddd;
+    font-size: 9px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+/* موبایل: سایدبار نباید یک صفحهٔ خالی بلند ایجاد کند */
+@media (max-width: 760px) {
+    .app-shell > .app-sidebar,
+    .app-sidebar > .sidebar-content {
+        min-height: auto;
+    }
+
+    .portal-drawer-handle {
+        width: 28px;
+        height: 145px;
+    }
+
+    .portal-drawer-handle > svg {
+        width: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portal-drawer-handle,
+    .portal-drawer-handle > svg,
+    .portal-drawer-enter,
+    .portal-drawer-chevron {
+        transition: none;
+    }
+}
+/* =========================================
+   اصلاح نهایی سایدبار و hover آیکون‌ها
+   بدون حذف منوی خرید
+   ========================================= */
+
+/* ارتفاع سایدبار برابر کل محتوای صفحه */
+.app-shell,
+.portal-home-body .app-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-items: stretch;
+}
+
+.app-shell > .app-sidebar {
+    position: relative;
+    align-self: stretch;
+    height: auto;
+    min-height: 100%;
+    max-height: none;
+    background: #b3b1b2;
+    overflow: visible;
+}
+
+.app-sidebar > .sidebar-content,
+.portal-home-body .app-sidebar > .sidebar-content {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100%;
+    max-height: none;
+    padding: 7px;
+    background: #b3b1b2;
+    overflow: visible;
+}
+
+/* ابزارهای حساب کاربری */
+.app-sidebar .reference-account-toolbar {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    background: #f6f6f6;
+}
+
+.app-sidebar .reference-account-toolbar > form {
+    display: flex;
+    margin: 0;
+}
+
+.app-sidebar .reference-account-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    padding: 6px;
+    border: 0;
+    border-inline-end: 1px solid #d3d3d3;
+    border-radius: 0;
+    background: #f6f6f6;
+    color: #6d6e71;
+    opacity: 1;
+    transition:
+        color 160ms ease,
+        background-color 160ms ease;
+}
+
+.app-sidebar .reference-account-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+}
+
+.app-sidebar .reference-account-icon:hover,
+.app-sidebar .reference-account-icon:focus-visible {
+    background: #fff;
+    color: #c0263a;
+}
+
+/* گزینه‌های پیاده‌سازی‌نشده همچنان غیرفعال‌اند */
+.app-sidebar .reference-account-icon:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.app-sidebar .reference-account-spacer {
+    flex: 1;
+    background: #f6f6f6;
+}
+
+/* تیتر بخش‌ها همراه خط قرمز */
+.app-sidebar .sidebar-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 10px;
+    padding: 0;
+    border: 0;
+}
+
+.app-sidebar .sidebar-section-heading h2 {
+    flex: 0 0 auto;
+    margin: 0;
+    color: #c0263a;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.9;
+}
+
+.app-sidebar .sidebar-section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #c0263a;
+}
+
+/* اطلاعیه‌ها: بدون باکس یا زمینهٔ جدا */
+.app-sidebar .sidebar-notices {
+    margin: 16px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.app-sidebar .sidebar-notices-list {
+    display: grid;
+    gap: 5px;
+}
+
+.app-sidebar .sidebar-notice {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.app-sidebar .sidebar-notice-details {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+}
+
+.app-sidebar .sidebar-notice-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 43px;
+    padding: 8px 10px;
+    background: #fff;
+    color: #444;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.9;
+    text-align: right;
+    list-style: none;
+    cursor: pointer;
+    transition: color 160ms ease;
+}
+
+.app-sidebar .sidebar-notice-title::-webkit-details-marker {
+    display: none;
+}
+
+.app-sidebar .sidebar-notice-title::marker {
+    content: "";
+}
+
+.app-sidebar .sidebar-notice-title:hover,
+.app-sidebar .sidebar-notice-title:focus-visible,
+.app-sidebar .sidebar-notice-details[open] .sidebar-notice-title {
+    color: #c0263a;
+}
+
+.app-sidebar .sidebar-notice-description {
+    padding: 9px 10px;
+    border-top: 1px solid #eee;
+    background: #fff;
+    color: #555;
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* جدید در راست، تاریخ در چپ */
+.app-sidebar .sidebar-notice-meta {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    direction: rtl;
+    min-height: 19px;
+    padding: 1px 2px;
+    background: transparent;
+    color: #f6f6f6;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.app-sidebar .sidebar-notice-date {
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.app-sidebar .sidebar-notices-more {
+    display: block;
+    width: 100%;
+    min-height: 23px;
+    margin-top: 7px;
+    padding: 2px 8px;
+    border: 0;
+    border-radius: 0;
+    background: #dedede;
+    color: #555;
+    font: inherit;
+    font-size: 10px;
+    text-align: center;
+}
+
+.app-sidebar .sidebar-notices-more:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.app-sidebar .sidebar-demo-label {
+    margin-top: 5px;
+    color: #444;
+    font-size: 9px;
+}
+
+/* سامانه‌های درخواست نزدیک پایین سایدبار
+   شامل هر چهار آیکون قبلی + آیکون خرید */
+.app-sidebar .sidebar-request-services.portal-request-services {
+    margin-top: auto;
+    padding: 34px 7px 14px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.app-sidebar .portal-request-services .sidebar-section-heading {
+    margin-bottom: 13px;
+}
+
+.app-sidebar .portal-request-services .sidebar-section-heading h2 {
+    font-size: 15px;
+}
+
+/* پنج ستون؛ خرید حذف یا مخفی نمی‌شود */
+.app-sidebar .portal-request-icons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    gap: 5px;
+}
+
+.app-sidebar .portal-request-item {
+    position: relative;
+    min-width: 0;
+}
+
+.app-sidebar .portal-request-tile {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 6px;
+    border: 0;
+    border-radius: 0;
+    background: #cd3333;
+    color: #fff;
+    opacity: 1;
+    transition:
+        color 160ms ease,
+        background-color 160ms ease;
+}
+
+.app-sidebar .portal-request-tile > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+}
+
+.app-sidebar .portal-request-tile:hover,
+.app-sidebar .portal-request-tile:focus-visible,
+.app-sidebar .portal-request-tile.is-open {
+    background: #fff;
+    color: #c0263a;
+}
+
+.app-sidebar .portal-purchase-toggle {
+    cursor: pointer;
+}
+
+/* لینک‌های خرید زیر آیکون‌ها حفظ می‌شوند */
+.app-sidebar .portal-purchase-links {
+    gap: 4px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgb(255 255 255 / 45%);
+}
+
+.app-sidebar .portal-purchase-link {
+    background: #f6f6f6;
+    color: #555;
+    transition:
+        color 160ms ease,
+        background-color 160ms ease;
+}
+
+.app-sidebar .portal-purchase-link:hover,
+.app-sidebar .portal-purchase-link:focus-visible,
+.app-sidebar .portal-purchase-link.is-active {
+    border-inline-start-color: #c0263a;
+    background: #fff;
+    color: #c0263a;
+}
+
+/* موبایل: از ارتفاع اضافهٔ سایدبار جلوگیری شود */
+@media (max-width: 760px) {
+    .app-shell > .app-sidebar,
+    .app-sidebar > .sidebar-content,
+    .portal-home-body .app-sidebar > .sidebar-content {
+        min-height: auto;
+    }
+
+    .app-sidebar .sidebar-request-services.portal-request-services {
+        margin-top: 24px;
+        padding-top: 0;
+    }
+}
+/* رنگ زمینهٔ اصلی سایدبار؛ جدا از سربرگ و مشخصات کاربر */
+.app-shell > .app-sidebar,
+.app-sidebar > .sidebar-content,
+.portal-home-body .app-sidebar > .sidebar-content {
+    background: #b3b1b2;
+}
+
+/* اطلاعیه‌ها و سامانه‌های درخواست از رنگ سایدبار استفاده کنند */
+.app-sidebar .sidebar-notices,
+.app-sidebar .sidebar-request-services.portal-request-services {
+    background: transparent;
+}
+
+/* کارت‌های اطلاعیه سفید باقی بمانند */
+.app-sidebar .sidebar-notice-details,
+.app-sidebar .sidebar-notice-title {
+    background: #fff;
+}
+
+/* نوار ابزار حساب کاربری، خاکستری بسیار روشن */
+.app-sidebar .reference-account-toolbar,
+.app-sidebar .reference-account-icon,
+.app-sidebar .reference-account-spacer {
+    background: #f6f6f6;
+}
+
+.app-sidebar .reference-account-icon {
+    color: #6d6e71;
+}
+
+.app-sidebar .reference-account-icon:hover,
+.app-sidebar .reference-account-icon:focus-visible {
+    background: #f6f6f6;
+    color: #b31b32;
+}
+
+/* کاشی‌های پایین سایدبار، از جمله درخواست خرید */
+.app-sidebar .portal-request-tile {
+    background: #cd3333;
+    color: #fff;
+}
+
+.app-sidebar .portal-request-tile:hover,
+.app-sidebar .portal-request-tile:focus-visible,
+.app-sidebar .portal-request-tile.is-open {
+    background: #fff;
+    color: #b31b32;
+}
+/* ======================================
+   اصلاح کشیدگی پایین صفحهٔ اصلی
+   ====================================== */
+
+/* سایر خدمات: کادر آیکون حتماً مربع بماند */
+.portal-home-body .home-other-grid {
+    align-items: start;
+    padding-bottom: 18px;
+}
+
+.portal-home-body .home-other-service {
+    align-self: start;
+    justify-content: flex-start;
+    height: auto;
+    min-height: 0;
+}
+
+.portal-home-body .home-other-icon {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+
+    width: 88px;
+    height: 88px;
+    min-height: 0;
+    max-width: 100%;
+    aspect-ratio: 1;
+
+    flex: none;
+    padding: 14px;
+}
+
+.portal-home-body .home-other-icon .home-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* زمینهٔ سایدبار تمام‌قد بماند،
+   اما محتویات آن با فاصلهٔ خودکار جابه‌جا نشوند */
+.portal-home-body .app-sidebar > .sidebar-content {
+    box-sizing: border-box;
+    justify-content: flex-start;
+}
+
+/* حذف فاصلهٔ خودکار بالای سامانه‌های درخواست */
+.portal-home-body
+.app-sidebar
+.sidebar-request-services.portal-request-services {
+    flex: 0 0 auto;
+    margin-top: 28px;
+    margin-bottom: 0;
+    padding: 0 7px 14px;
+}
+
+/* فاصلهٔ عنوان تا آیکون‌ها */
+.portal-home-body
+.app-sidebar
+.portal-request-services .sidebar-section-heading {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+/* هر پنج آیکون، از جمله خرید، حفظ شوند */
+.portal-home-body .app-sidebar .portal-request-icons {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    gap: 6px;
+}
+
+/* نوشتهٔ پایین دیگر به انتهای ستون هل داده نشود */
+.portal-home-body .app-sidebar .sidebar-bottom {
+    flex: 0 0 auto;
+    margin-top: 18px;
+    padding-top: 0;
+    padding-bottom: 16px;
+}
+
+@media (max-width: 760px) {
+    .portal-home-body .home-other-icon {
+        width: 74px;
+        height: 74px;
+        padding: 12px;
+    }
+
+    .portal-home-body
+    .app-sidebar
+    .sidebar-request-services.portal-request-services {
+        margin-top: 22px;
+    }
+}
+/* صفحهٔ اصلی: انتقال سامانه‌های درخواست به پایین سایدبار */
+.portal-home-body .app-sidebar > .sidebar-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+/* فضای خالی بالای این بخش قرار بگیرد */
+.portal-home-body
+.app-sidebar
+.sidebar-request-services.portal-request-services {
+    flex: 0 0 auto;
+    margin-top: auto;
+    margin-bottom: 0;
+    padding: 24px 7px 0;
+}
+
+/* نوشتهٔ زیر آیکون‌ها هم نزدیک پایین بماند */
+.portal-home-body .app-sidebar .sidebar-bottom {
+    flex: 0 0 auto;
+    margin-top: 14px;
+    margin-bottom: 0;
+    padding: 0 0 12px;
+}
+/* Hover سامانه‌های وسط صفحهٔ اصلی */
+.portal-home-body .home-service {
+    transition: color 0.15s ease;
+}
+
+.portal-home-body .home-service:hover,
+.portal-home-body .home-service:focus-visible,
+.portal-home-body .home-service:disabled:hover {
+    color: #c0263a;
+}
+
+.portal-home-body .home-service .home-icon {
+    stroke: currentColor;
+}
+/* سایر خدمات: حالت عادی و hover مطابق مرجع */
+.portal-home-body .home-other-service {
+    gap: 0;
+    width: 125px;
+    max-width: 100%;
+    padding: 0;
+    justify-self: center;
+    color: #c0263a;
+    background: transparent;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+/* کادر خاکستری آیکون */
+.portal-home-body .home-other-service .home-other-icon {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    padding: 22px;
+    background: #ededed;
+    color: inherit;
+    transition: background-color .15s ease;
+}
+
+.portal-home-body .home-other-service .home-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+}
+
+/* عنوان زیر آیکون */
+.portal-home-body .home-other-service > span:last-child {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 55px;
+    padding: 6px 4px;
+    color: inherit;
+}
+
+/* قرمز شدن کل کارت؛ حتی گزینه‌های غیرفعال */
+.portal-home-body .home-other-service:hover,
+.portal-home-body .home-other-service:focus-visible {
+    background: #c0263a;
+    color: #ffffff;
+}
+
+.portal-home-body .home-other-service:hover .home-other-icon,
+.portal-home-body .home-other-service:focus-visible .home-other-icon {
+    background: #c0263a;
+}
+/* سامانه‌های درخواست زیر اطلاعیه‌ها، نه چسبیده به پایین */
+.app-sidebar
+.sidebar-request-services.portal-request-services,
+.portal-home-body
+.app-sidebar
+.sidebar-request-services.portal-request-services {
+    flex: 0 0 auto;
+    margin-top: 28px;
+    margin-bottom: 0;
+    padding: 0 7px 14px;
+}
+
+/* نوشتهٔ سامانه نزدیک بخش درخواست‌ها بماند */
+.app-sidebar .sidebar-bottom,
+.portal-home-body .app-sidebar .sidebar-bottom {
+    flex: 0 0 auto;
+    margin-top: 14px;
+    margin-bottom: 0;
+    padding: 0 0 12px;
+}
+
+/* فضای اضافه پایین سایدبار بماند، نه بین بخش‌ها */
+.app-sidebar > .sidebar-content,
+.portal-home-body .app-sidebar > .sidebar-content {
+    justify-content: flex-start;
+}
+/* =====================================
+   صفحهٔ جزئیات خبر — ایزوله از صفحات خرید
+   ===================================== */
+
+.portal-news-page {
+    min-width: 0;
+    padding: 18px 0 36px;
+    color: #555;
+    text-align: right;
+}
+
+.portal-news-page,
+.portal-news-page * {
+    box-sizing: border-box;
+}
+
+.portal-news-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e8e8e8;
+    color: #888;
+    font-size: 10px;
+}
+
+.portal-news-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.portal-news-breadcrumb a:hover {
+    color: #c0263a;
+}
+
+.portal-news-header {
+    padding-top: 20px;
+}
+
+.portal-news-preview-label {
+    color: #999;
+    font-size: 10px;
+}
+
+.portal-news-header h1 {
+    margin: 10px 0 20px;
+    color: #252525;
+    font-size: clamp(18px, 1.6vw, 25px);
+    font-weight: 700;
+    line-height: 1.9;
+}
+
+.portal-news-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+    min-height: 31px;
+    border-bottom: 1px solid #ddd;
+    color: #777;
+    font-size: 10px;
+}
+
+.portal-news-meta > span {
+    padding: 7px 13px;
+}
+
+.portal-news-meta .portal-news-category {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    background: #c0263a;
+    color: #fff;
+}
+
+.portal-news-summary {
+    padding: 18px 22px;
+    background: #d0cecf;
+    color: #444;
+    font-size: 12px;
+    line-height: 2.2;
+}
+
+.portal-news-figure {
+    margin: 0;
+}
+
+.portal-news-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.portal-news-image-placeholder {
+    display: grid;
+    place-items: center;
+    min-height: 240px;
+    aspect-ratio: 3 / 2;
+    background: #ededed;
+    color: #888;
+    font-size: 13px;
+}
+
+.portal-news-content {
+    padding: 12px 0 20px;
+    color: #666;
+    font-size: 12px;
+    line-height: 2.4;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-content p {
+    margin: 0 0 14px;
+}
+
+.portal-news-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid #e8e8e8;
+    color: #999;
+    font-size: 10px;
+}
+
+.portal-news-related {
+    margin-top: 24px;
+}
+
+.portal-news-related-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.portal-news-related-heading h2 {
+    flex-shrink: 0;
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.portal-news-related-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e8e8e8;
+}
+
+.portal-news-related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+    padding-inline: 7%;
+}
+
+.portal-news-related-card {
+    min-width: 0;
+}
+
+.portal-news-related-card img,
+.portal-news-related-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: #ededed;
+}
+
+.portal-news-related-placeholder {
+    display: grid;
+    place-items: center;
+    color: #999;
+    font-size: 11px;
+}
+
+.portal-news-related-card h3 {
+    margin: 9px 0 5px;
+    color: #333;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.9;
+}
+
+.portal-news-related-card p {
+    margin: 0;
+    color: #888;
+    font-size: 10px;
+    line-height: 2;
+}
+
+@media (max-width: 760px) {
+    .portal-news-page {
+        padding: 16px 12px 28px;
+    }
+
+    .portal-news-summary {
+        padding: 14px;
+    }
+
+    .portal-news-related-grid {
+        padding-inline: 0;
+        gap: 20px 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .portal-news-related-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+/* =========================================
+   News preview — isolated styles
+   ========================================= */
+
+.portal-news-page {
+    --news-accent: #c0263a;
+    --news-text: #30343b;
+    --news-muted: #7b818b;
+    --news-border: #e8eaee;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1120px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: clamp(20px, 3vw, 44px);
+    color: var(--news-text);
+    background: #fff;
+    border: 1px solid var(--news-border);
+    border-radius: 8px;
+    box-shadow: 0 5px 24px rgb(20 30 50 / 4%);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-page *,
+.portal-news-page *::before,
+.portal-news-page *::after {
+    box-sizing: border-box;
+}
+
+/* مسیر صفحه */
+
+.portal-news-page .portal-news-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    color: var(--news-muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.portal-news-page .portal-news-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.portal-news-page .portal-news-breadcrumb a:hover {
+    color: var(--news-accent);
+}
+
+.portal-news-page .portal-news-breadcrumb > span[aria-hidden] {
+    color: #c5c9d0;
+}
+
+/* عنوان و مشخصات */
+
+.portal-news-page .portal-news-header {
+    margin-bottom: 24px;
+}
+
+.portal-news-page .portal-news-preview-label {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 4px 11px;
+    color: var(--news-accent);
+    background: #fff2f4;
+    border: 1px solid #f6dce1;
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.portal-news-page .portal-news-header h1 {
+    margin: 0 0 18px;
+    color: #292d34;
+    font-size: clamp(22px, 2.2vw, 32px);
+    font-weight: 800;
+    line-height: 1.9;
+}
+
+.portal-news-page .portal-news-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    color: var(--news-muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.portal-news-page .portal-news-category {
+    padding-inline-start: 10px;
+    color: var(--news-accent);
+    border-inline-start: 3px solid var(--news-accent);
+    font-weight: 700;
+}
+
+/* خلاصه */
+
+.portal-news-page .portal-news-summary {
+    margin-bottom: 26px;
+    padding: 18px 22px;
+    color: #535963;
+    background: #f4f5f7;
+    border-inline-start: 3px solid #d5d9df;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 2.3;
+}
+
+/* تصویر اصلی */
+
+.portal-news-page .portal-news-figure {
+    margin: 0 0 28px;
+    overflow: hidden;
+    background: #f0f2f5;
+    border-radius: 5px;
+}
+
+.portal-news-page .portal-news-figure > img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.portal-news-page .portal-news-image-placeholder {
+    display: grid;
+    min-height: 240px;
+    aspect-ratio: 16 / 9;
+    place-items: center;
+    padding: 24px;
+    color: #858c97;
+    background: linear-gradient(135deg, #f0f2f5, #e5e8ed);
+    font-size: 15px;
+}
+
+/* متن */
+
+.portal-news-page .portal-news-content {
+    color: #414751;
+    font-size: 15px;
+    line-height: 2.5;
+}
+
+.portal-news-page .portal-news-content p {
+    margin: 0 0 20px;
+}
+
+.portal-news-page .portal-news-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* اطلاعات انتهای خبر */
+
+.portal-news-page .portal-news-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    margin-top: 32px;
+    padding-block: 16px;
+    color: var(--news-muted);
+    border-top: 1px solid var(--news-border);
+    border-bottom: 1px solid var(--news-border);
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* اخبار مرتبط */
+
+.portal-news-page .portal-news-related {
+    margin-top: 38px;
+}
+
+.portal-news-page .portal-news-related-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.portal-news-page .portal-news-related-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--news-border);
+}
+
+.portal-news-page .portal-news-related-heading h2 {
+    margin: 0;
+    padding-inline-start: 11px;
+    color: #343943;
+    border-inline-start: 3px solid var(--news-accent);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.portal-news-page .portal-news-related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.portal-news-page .portal-news-related-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--news-border);
+    border-radius: 5px;
+}
+
+.portal-news-page .portal-news-related-card > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.portal-news-page .portal-news-related-placeholder {
+    display: grid;
+    aspect-ratio: 16 / 9;
+    place-items: center;
+    color: #858c97;
+    background: #eef0f3;
+    font-size: 13px;
+}
+
+.portal-news-page .portal-news-related-card h3 {
+    margin: 16px 18px 8px;
+    color: #353b44;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 2;
+}
+
+.portal-news-page .portal-news-related-card p {
+    margin: 0 18px 18px;
+    color: var(--news-muted);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.portal-news-page a:focus-visible {
+    outline: 2px solid var(--news-accent);
+    outline-offset: 4px;
+}
+
+/* نمایش موبایل */
+
+@media (max-width: 640px) {
+    .portal-news-page {
+        padding: 18px 14px;
+    }
+
+    .portal-news-page .portal-news-breadcrumb {
+        margin-bottom: 20px;
+        font-size: 11px;
+    }
+
+    .portal-news-page .portal-news-header h1 {
+        font-size: 22px;
+    }
+
+    .portal-news-page .portal-news-summary {
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .portal-news-page .portal-news-content {
+        font-size: 14px;
+        line-height: 2.3;
+    }
+
+    .portal-news-page .portal-news-image-placeholder {
+        min-height: 180px;
+    }
+
+    .portal-news-page .portal-news-related-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .portal-news-page .portal-news-footer {
+        flex-direction: column;
+    }
+}
+
+.portal-news-panel {
+    margin-block: 24px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.portal-news-form {
+    display: grid;
+    gap: 16px;
+}
+
+.portal-news-field {
+    display: grid;
+    gap: 8px;
+    margin-block: 12px;
+}
+
+.portal-news-field > :is(input, textarea, select) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+}
+
+.portal-news-field > textarea {
+    resize: vertical;
+}
+
+.portal-news-check,
+.portal-news-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.portal-news-actions > :is(button, a),
+.portal-news-category-list button {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #f5f5f5;
+    color: #333;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.portal-news-actions > button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.portal-news-message,
+.portal-news-errors {
+    margin-block: 16px;
+    padding: 14px;
+    border-radius: 6px;
+}
+
+.portal-news-message {
+    background: #edf8ef;
+    color: #215d2d;
+}
+
+.portal-news-errors {
+    background: #fff0f0;
+    color: #912727;
+}
+
+.portal-news-category-list {
+    display: grid;
+    gap: 12px;
+    padding-inline-start: 20px;
+}
+
+.portal-news-category-list > li {
+    padding-block: 6px;
+}
+
+.portal-news-table-wrap {
+    overflow-x: auto;
+}
+
+.portal-news-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.portal-news-table th,
+.portal-news-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+}
+
+.portal-news-pagination {
+    margin-block: 24px;
+}
+
+.portal-news-empty,
+.portal-news-help {
+    line-height: 1.9;
+}
+/* News index + published detail.
+   Preview and shared purchase layout are intentionally unchanged. */
+
+/* Shared page surface */
+.portal-news-page.portal-news-index,
+.portal-news-page.portal-news-published {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 20px 24px 28px;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    color: #444;
+}
+
+.portal-news-index .portal-news-breadcrumb,
+.portal-news-published .portal-news-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 24px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid #e3e3e3;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-index .portal-news-breadcrumb a,
+.portal-news-published .portal-news-breadcrumb a {
+    color: #777;
+    text-decoration: none;
+}
+
+.portal-news-index .portal-news-breadcrumb a:hover,
+.portal-news-published .portal-news-breadcrumb a:hover {
+    color: #bc233a;
+}
+
+/* News index */
+.portal-news-index .portal-news-index-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 24px;
+    padding: 0;
+}
+
+.portal-news-index .portal-news-index-heading h1 {
+    margin: 0;
+    color: #303436;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.portal-news-index .portal-news-manage-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border: 1px solid #bc233a;
+    border-radius: 3px;
+    color: #bc233a;
+    background: #fff;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.portal-news-index .portal-news-manage-link:hover {
+    color: #fff;
+    background: #bc233a;
+}
+
+.portal-news-index .portal-news-index-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+}
+
+.portal-news-index .portal-news-index-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e3e3e3;
+    border-top: 3px solid #bc233a;
+    border-radius: 3px;
+    background: #fff;
+}
+
+.portal-news-index .portal-news-index-image {
+    display: block;
+    overflow: hidden;
+    background: #eee;
+}
+
+.portal-news-index .portal-news-index-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.portal-news-index .portal-news-index-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 20px;
+}
+
+.portal-news-index .portal-news-index-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    color: #888;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.portal-news-index .portal-news-index-category {
+    color: #bc233a;
+}
+
+.portal-news-index .portal-news-index-featured {
+    padding: 2px 7px;
+    border-radius: 2px;
+    background: #f9ecee;
+    color: #a31f33;
+}
+
+.portal-news-index .portal-news-index-meta time {
+    margin-inline-start: auto;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.portal-news-index .portal-news-index-card h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-index .portal-news-index-card h2 a {
+    color: #333;
+    text-decoration: none;
+}
+
+.portal-news-index .portal-news-index-card h2 a:hover {
+    color: #bc233a;
+}
+
+.portal-news-index .portal-news-index-summary {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 2.1;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-index .portal-news-index-more {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    margin-top: 2px;
+    color: #bc233a;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.portal-news-index .portal-news-index-more:hover {
+    text-decoration: underline;
+}
+
+.portal-news-index .portal-news-index-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 28px 16px;
+    border: 1px dashed #ddd;
+    color: #777;
+    text-align: center;
+}
+
+.portal-news-index .portal-news-pagination {
+    margin-top: 24px;
+}
+
+/* Published detail */
+.portal-news-published .portal-news-header {
+    display: block;
+    margin: 0 0 20px;
+    padding: 0;
+    border: 0;
+}
+
+.portal-news-published .portal-news-header h1 {
+    margin: 0 0 20px;
+    padding: 0;
+    color: #303436;
+    font-size: clamp(22px, 1.7vw, 28px);
+    font-weight: 700;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-published .portal-news-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #eee;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.portal-news-published .portal-news-meta > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 14px;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-published .portal-news-meta > .portal-news-category {
+    position: static;
+    border: 0;
+    border-radius: 0;
+    background: #bc233a;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.9;
+    opacity: 1;
+    visibility: visible;
+}
+
+.portal-news-published .portal-news-summary {
+    margin: 0 0 22px;
+    padding: 16px 20px;
+    border: 0;
+    border-inline-start: 3px solid #bc233a;
+    border-radius: 0;
+    background: #f0eeee;
+    color: #555;
+    font-size: 14px;
+    line-height: 2.1;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-published .portal-news-figure {
+    margin: 0 0 24px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #eee;
+}
+
+.portal-news-published .portal-news-figure > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+}
+
+.portal-news-published .portal-news-content {
+    margin: 0;
+    padding: 0;
+    color: #4d4d4d;
+    font-size: 15px;
+    line-height: 2.2;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-published .portal-news-content p {
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+.portal-news-published .portal-news-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 14px 0;
+    border-top: 1px solid #e3e3e3;
+    border-bottom: 1px solid #e3e3e3;
+    color: #888;
+    font-size: 12px;
+}
+
+.portal-news-published .portal-news-footer a {
+    color: #bc233a;
+    text-decoration: none;
+}
+
+/* Related news on published detail only */
+.portal-news-published .portal-news-related {
+    margin: 28px 0 0;
+    padding: 0;
+}
+
+.portal-news-published .portal-news-related-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 18px;
+}
+
+.portal-news-published .portal-news-related-heading h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #bc233a;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.portal-news-published .portal-news-related-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+}
+
+.portal-news-published .portal-news-related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+}
+
+.portal-news-published .portal-news-related-card {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.portal-news-published .portal-news-related-card > a {
+    display: block;
+}
+
+.portal-news-published .portal-news-related-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.portal-news-published .portal-news-related-placeholder {
+    display: none;
+}
+
+.portal-news-published .portal-news-related-card h3 {
+    margin: 10px 0 8px;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-published .portal-news-related-card h3 a {
+    color: #333;
+    text-decoration: none;
+}
+
+.portal-news-published .portal-news-related-card h3 a:hover {
+    color: #bc233a;
+}
+
+.portal-news-published .portal-news-related-card p {
+    margin: 0;
+    padding: 0;
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+}
+
+@media (max-width: 900px) {
+    .portal-news-index .portal-news-index-grid,
+    .portal-news-published .portal-news-related-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .portal-news-page.portal-news-index,
+    .portal-news-page.portal-news-published {
+        padding: 16px 12px 24px;
+    }
+
+    .portal-news-index .portal-news-index-heading h1 {
+        font-size: 22px;
+    }
+
+    .portal-news-index .portal-news-index-card-body {
+        padding: 16px;
+    }
+
+    .portal-news-index .portal-news-index-card h2 {
+        font-size: 17px;
+    }
+
+    .portal-news-published .portal-news-header h1 {
+        font-size: 21px;
+    }
+
+    .portal-news-published .portal-news-meta > span {
+        padding: 7px 10px;
+    }
+
+    .portal-news-published .portal-news-summary {
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .portal-news-published .portal-news-content {
+        font-size: 14px;
+    }
+}
+.portal-news-page {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.portal-news-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: #777;
+}
+
+.portal-news-header {
+    margin-bottom: 18px;
+}
+
+.portal-news-header h1,
+.portal-news-header h2 {
+    margin: 0 0 12px;
+    line-height: 1.9;
+}
+
+.portal-news-header h1 {
+    font-size: 23px;
+}
+
+.portal-news-header h2 {
+    font-size: 21px;
+}
+
+.portal-news-header a,
+.portal-news-related-card a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.portal-news-header a:hover,
+.portal-news-related-card a:hover {
+    color: #b52c32;
+}
+
+.portal-news-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: #777;
+}
+
+.portal-news-category {
+    color: #b52c32;
+}
+
+.portal-news-summary {
+    margin-bottom: 18px;
+    padding: 14px 18px;
+    background: #f0f0f0;
+    color: #444;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-figure {
+    margin: 0 0 20px;
+}
+
+.portal-news-figure a {
+    display: block;
+}
+
+.portal-news-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.portal-news-content {
+    color: #333;
+    font-size: 14px;
+    line-height: 2.2;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-content p {
+    margin: 0 0 16px;
+}
+
+.portal-news-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 14px 0;
+    border-top: 1px solid #e5e5e5;
+    color: #777;
+    font-size: 12px;
+}
+
+.portal-news-footer a {
+    color: #b52c32;
+    text-decoration: none;
+}
+
+.portal-news-related {
+    margin-top: 28px;
+}
+
+.portal-news-related-heading {
+    margin-bottom: 18px;
+    border-top: 1px solid #e5e5e5;
+    padding-top: 14px;
+}
+
+.portal-news-related-heading h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.portal-news-related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 22px;
+}
+
+.portal-news-related-card {
+    min-width: 0;
+}
+
+.portal-news-related-card > a {
+    display: block;
+}
+
+.portal-news-related-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.portal-news-related-card h3 {
+    margin: 10px 0 6px;
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-related-card p {
+    margin: 0;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.portal-news-related-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3 / 2;
+    background: #eee;
+    color: #888;
+    font-size: 13px;
+}
+
+.portal-news-empty {
+    padding: 28px 16px;
+    background: #f6f6f6;
+    text-align: center;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .portal-news-related-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portal-news-header h1,
+    .portal-news-header h2 {
+        font-size: 19px;
+    }
+}

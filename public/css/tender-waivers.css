@@ -1,0 +1,320 @@
+        .tw-create {
+            max-width: 1000px;
+            margin: 24px auto;
+            color: #222;
+            line-height: 1.9;
+        }
+
+        .tw-create * {
+            box-sizing: border-box;
+        }
+
+        .tw-create [x-cloak] {
+            display: none !important;
+        }
+
+        .tw-create .tw-toolbar {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .tw-create .tw-sheet {
+            background: #fff;
+            border: 1px solid #333;
+        }
+
+        .tw-create .tw-heading {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+        }
+
+        .tw-create .tw-heading>div {
+            padding: 16px;
+            text-align: center;
+            align-content: center;
+        }
+
+        .tw-create .tw-heading>div+div {
+            border-right: 1px solid #333;
+        }
+
+        .tw-create h1 {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0 0 8px;
+        }
+
+        .tw-create h2 {
+            font-size: 15px;
+            font-weight: bold;
+            margin: 0 0 8px;
+        }
+
+        .tw-create .tw-row {
+            border-top: 1px solid #333;
+            padding: 14px;
+        }
+
+        .tw-create .tw-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .tw-create .tw-label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .tw-create input[type="text"],
+        .tw-create textarea {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #fcfcfc;
+            padding: 9px;
+            color: #222;
+            font: inherit;
+        }
+
+        .tw-create textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .tw-create .tw-option {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin: 8px 0;
+        }
+
+        .tw-create .tw-muted {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .tw-create .tw-alert {
+            padding: 12px;
+            margin-bottom: 14px;
+            border: 1px solid;
+            border-radius: 6px;
+        }
+
+        .tw-create .tw-success {
+            border-color: #a7f3d0;
+            background: #ecfdf5;
+            color: #065f46;
+        }
+
+        .tw-create .tw-danger {
+            border-color: #fecaca;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .tw-create .tw-info {
+            border-color: #bfdbfe;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .tw-create .tw-errors {
+            padding-right: 30px;
+            list-style: disc;
+        }
+
+        .tw-create .tw-file {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tw-create .tw-file-name {
+            overflow-wrap: anywhere;
+            min-width: 0;
+        }
+
+        .tw-create .tw-file-status {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .tw-create .tw-file-status.saved {
+            color: #047857;
+        }
+
+        .tw-create button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .tw-create button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .tw-create .tw-save {
+            background: #a52633;
+            color: #fff;
+            border: 0;
+            border-radius: 6px;
+            padding: 10px 22px;
+        }
+
+        .tw-create .tw-remove {
+            color: #b91c1c;
+            background: transparent;
+            border: 1px solid #fecaca;
+            padding: 3px 10px;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .tw-create .tw-upload-box {
+            padding: 16px;
+            border: 1px dashed #94a3b8;
+            border-radius: 8px;
+            background: #f8fafc;
+            margin-bottom: 12px;
+        }
+
+        .tw-create .tw-select-files {
+            display: inline-block;
+            padding: 8px 18px;
+            background: #334155;
+            color: #fff;
+            border: 0;
+            border-radius: 6px;
+        }
+
+        .tw-create .tw-progress {
+            width: 100%;
+            height: 10px;
+            overflow: hidden;
+            background: #dbeafe;
+            border-radius: 999px;
+            margin-top: 10px;
+        }
+
+        .tw-create .tw-progress-bar {
+            height: 100%;
+            background: #2563eb;
+            transition: width .2s;
+        }
+
+        .tw-create .tw-band {
+            background: #e6e7e9;
+            font-weight: bold;
+        }
+
+        .tw-create .tw-signatures {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid #333;
+        }
+
+        .tw-create .tw-signature {
+            min-height: 130px;
+            text-align: center;
+            padding: 18px;
+        }
+
+        .tw-create .tw-signature+.tw-signature {
+            border-right: 1px solid #333;
+        }
+
+        @media (max-width: 650px) {
+
+            .tw-create .tw-heading,
+            .tw-create .tw-two,
+            .tw-create .tw-signatures {
+                grid-template-columns: 1fr;
+            }
+
+            .tw-create .tw-heading>div+div,
+            .tw-create .tw-signature+.tw-signature {
+                border-right: 0;
+                border-top: 1px solid #333;
+            }
+        }
+
+        </style><style>.tw-create .tw-read-value {
+            width: 100%;
+            min-height: 44px;
+            padding: 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #fcfcfc;
+        }
+
+        .tw-create .tw-signature-image {
+            display: block;
+            width: 190px;
+            max-width: 100%;
+            height: 85px;
+            object-fit: contain;
+            margin: 8px auto;
+        }
+
+        .tw-create .tw-signature-placeholder {
+            min-height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .tw-create .tw-signature {
+            border-bottom: 0;
+        }
+
+        .tw-create .tw-signature:nth-child(even) {
+            border-right: 1px solid #333;
+        }
+
+        @media screen and (max-width:650px) {
+            .tw-create .tw-signature:nth-child(even) {
+                border-right: 0;
+            }
+        }
+
+        @media print {
+            .tw-create .tw-heading {
+                grid-template-columns: 1fr 2fr 1fr;
+            }
+
+            .tw-create .tw-two {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .tw-create .tw-signatures {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .tw-create .tw-signature+.tw-signature,
+            .tw-create .tw-heading>div+div {
+                border-right: 1px solid #333;
+                border-top: 0;
+            }
+
+            .tw-create .tw-row,
+            .tw-create .tw-signatures {
+                break-inside: avoid;
+            }
+
+            .tw-create .tw-read-value {
+                background: white;
+            }
+        }

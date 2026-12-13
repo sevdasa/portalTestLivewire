@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>سامانه درخواست خرید</title>
+
+    @livewireStyles
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f3f5f9;
+            color: #172033;
+            font-family: Tahoma, Arial, sans-serif;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e1e6ef;
+            border-radius: 14px;
+            padding: 24px;
+        }
+
+        h1 { margin-top: 0; font-size: 24px; }
+        h2 { font-size: 19px; }
+
+        .muted { color: #667085; }
+        .field { margin-bottom: 18px; }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd2df;
+            border-radius: 8px;
+            font: inherit;
+            background: white;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid #bfdbfe;
+            border-color: #2563eb;
+        }
+
+        textarea { resize: vertical; }
+
+        button {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 8px;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        button:disabled { opacity: .5; cursor: not-allowed; }
+
+        .primary { background: #2563eb; color: white; }
+        .secondary { background: #eaf0fb; color: #17449b; }
+        .danger { background: #fff0f0; color: #b42318; }
+
+        .error { color: #b42318; font-size: 13px; margin-top: 5px; }
+
+        .success {
+            padding: 14px;
+            margin-bottom: 20px;
+            color: #166534;
+            background: #dcfce7;
+            border-radius: 8px;
+        }
+
+        .item {
+            padding: 16px;
+            border: 1px solid #e1e6ef;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .item-header, .actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .item-header { margin-bottom: 12px; }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .actions {
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 640px) {
+            .item-grid { grid-template-columns: 1fr; }
+            .card { padding: 16px; }
+            .container { margin: 20px auto; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        {{ $slot }}
+    </main>
+
+    @livewireScripts
+</body>
+</html>
